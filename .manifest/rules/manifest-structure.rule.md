@@ -38,14 +38,16 @@ and no `.manifest/AGENTS.md`.
     └── scripts/              # sync-skill-links.ps1 / .sh
 ```
 
-Create on-demand folders (`outputs/review/`, `.manifest/plans/archive/`) only when needed.
+Create on-demand folders (`outputs/review/`, `.manifest/plans/archive/`) only when needed. Git does not track empty folders, so a folder appears once it holds a real file; do not add placeholder files.
 
 ## Top-Level Folders
 
 ### `docs/`
 Original files brought in from outside the repo: PDFs, scans, images, diagrams,
 spreadsheets, and exports. Keep them untouched as source material; extract
-reusable agent-ready facts into `.manifest/reference/`.
+reusable agent-ready facts into `.manifest/reference/`. `reference/` is the working copy; `docs/` stays the original.
+
+A document that describes a process (a PDF or a diagram) also stays in `docs/`. The flow an agent writes from it goes in `.manifest/flows/` and links back to the source.
 
 ### `outputs/`
 Deliverables produced by a mission or flow, or short pointers to where large or
@@ -57,8 +59,11 @@ sensitive files live outside git.
 ### `runs/`
 Operational records of flow executions under `runs/<flow>/`, plus any carry-over
 state for that flow (such as cursors or items carried from the previous run).
+When the real state lives outside the repo, `runs/<flow>/` holds only a pointer to it.
 Whether a target repo tracks or gitignores `runs/` is a per-repo choice, guided
 by its data-handling rule.
+
+`runs/` sits at the top level, not in `.manifest/`, because run records are operational data: they grow with every run and may contain personal or financial data. Keeping them out keeps the manifest small.
 
 ### `scratch/`
 Gitignored temporary files used while exploring, running a mission, or trialing
@@ -82,8 +87,9 @@ Project-wide rules and the routing map (`<category>.rule.md`).
 - `routing.rule.md` — single discovery map for the whole repo.
 - `manifest-structure.rule.md` (this file) — layout and placement rules.
 - `terms.rule.md` — canonical project vocabulary.
-- Target repos add domain rules alongside these (for example `authority.rule.md`
-  and `data-handling.rule.md`).
+- Target repos add domain rules alongside these, for example:
+  - `authority.rule.md` — what the agent may do alone, what needs approval, and what it must never do.
+  - `data-handling.rule.md` — what may be committed, what must be redacted, and how binary or sensitive outputs are pointed to instead of stored.
 
 ### `decisions/`
 Durable policies, vendor or tool choices, thresholds, and why they were chosen
@@ -108,8 +114,8 @@ Repeatable domain procedures named `.manifest/flows/<flow>.flow.md`.
 
 ### `skills/`
 Meta-skills that operate the workbench (`<skill-name>/SKILL.md`), such as
-grilling, planning, capturing a flow, running a flow, promoting a flow,
-reviewing runs, or keeping the manifest clean.
+grilling, planning, capturing a flow, running a flow, trial runs, promoting a
+flow, reviewing runs, investigating a failed run, or keeping the manifest clean.
 
 ### `personas/`
 Role-specific agent focus and constraints (`<role>.agent.md`), with `name` and
@@ -152,6 +158,23 @@ Scripts that maintain the manifest itself, such as the discovery-shim builder
 13. Put manifest maintenance scripts in `.manifest/scripts/`.
 
 Keep each canonical fact in one place and link to it instead of copying it.
+
+## Not Used in a Workbench
+
+These folders exist in the coding template or in early drafts but are left out on purpose. Do not recreate them, including when importing from the coding template.
+
+| Left out | Use instead | Why |
+| --- | --- | --- |
+| `.team_manifest/`, `.local_manifest/` | `.manifest/` | A workbench is not split into shared and private trees. |
+| `.manifest/AGENTS.md` | root `AGENTS.md` | One entry point. |
+| `adr/` | `decisions/` | Workbench choices are policies, vendors, and thresholds, not architecture; the name reads clearly in a non-coding repo. |
+| `learning/`, `actions/` | `flows/`, `skills/`, and per-flow checks | A workbench already has three procedure types; a fourth would blur them. |
+| `guides/` | `reference/` (person-facing setup in `setup.ref.md`) | Setup and operating facts are reference material. |
+| top-level `flows/` | `.manifest/flows/` | A flow is manifest content written for agents. |
+| `inbox/` | `outputs/review/` | Items waiting for a person sit with the other things people take away. |
+| `state/` | `runs/<flow>/` | Carry-over state belongs with the runs that produce it. |
+| backlog at the manifest root | `.manifest/plans/backlog.plan.md` | Future work is a plan artifact. |
+| `.manifest/scratch/` | top-level `scratch/` (gitignored) | Temporary files are local and never tracked. |
 
 ## Ignore Rules
 
