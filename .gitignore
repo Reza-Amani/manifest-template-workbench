@@ -1,2 +1,3 @@
+# Discovery shim and temporary working files are local to each machine
 .agents/
-state/
+scratch/

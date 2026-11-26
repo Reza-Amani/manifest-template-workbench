@@ -1,9 +1,9 @@
 # Directory structure: initial decisions
 
-> **Status:** layout decided, 2026-11-27. Folders exist and are empty.
-> This file records where things go and why. It follows
-> [`workbench-initial.md`](workbench-initial.md). Nothing inside the folders
-> is written yet.
+> **Status:** initial layout notes (2026-11-27), superseded by
+> [`.manifest/rules/manifest-structure.rule.md`](.manifest/rules/manifest-structure.rule.md).
+> Kept as historical context for how the layout evolved from
+> [`workbench-initial.md`](workbench-initial.md).
 
 ## The split
 

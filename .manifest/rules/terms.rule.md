@@ -1,0 +1,45 @@
+# Project Terms
+
+Canonical vocabulary for this template and for target repos built from it. Use
+one name for one concept across rules, decisions, references, flows, skills, and
+agent output.
+
+> **How to use this file:** Keep each definition to a line or two. Target repos
+> keep the template terms that apply and add their own domain terms below.
+
+## Template and repository roles
+
+- **workbench-template** (or **workbench**) — this template repository
+  (`manifest-template-workbench`), providing the scaffolding and common manifest
+  files for non-coding operational repositories.
+- **coding-template** — the sibling template repository (`manifest-template`)
+  for software and coding repositories.
+- **target repo** — any repository that inherits from or applies
+  `workbench-template` for its own real work and domain rules.
+
+## Manifest layout
+
+- **manifest** — the tracked files under `.manifest/`.
+- **discovery shim** — the gitignored `.agents/skills/` directory holding one
+  junction (on Windows; relative symlink on macOS/Linux) per discoverable skill
+  so IDEs and agent tools can find them.
+
+## Workbench work concepts
+
+- **mission** — a one-time outcome that follows the planning lifecycle and is
+  archived when complete.
+- **flow** — a repeatable step-by-step procedure stored at
+  `.manifest/flows/<flow>.flow.md` that an agent executes through `run-flow`.
+- **run** — one execution of a flow, recorded under `runs/<flow>/` along with
+  any carry-over state for that flow.
+- **check** — a verification step used to judge whether a run succeeded.
+- **gate** — a named approval stop before an outside or irreversible action.
+- **trigger** — what starts a flow: a schedule, an event, or on demand.
+- **autonomy level** — the earned trust level of a flow: `0` shadow, `1`
+  assisted, `2` gated, `3` autonomous.
+- **source** — an external system, mailbox, drive, or data store that a target
+  repo reads from or writes to.
+
+---
+
+_Target repos: add domain-specific terms below._
