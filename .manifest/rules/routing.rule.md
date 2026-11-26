@@ -16,16 +16,18 @@ For project-wide mandates, see root [`AGENTS.md`](../../AGENTS.md).
 
 ## Task → Decisions
 
-- How decisions are recorded, and what belongs in one → [`decisions/0000-record-decisions.decision.md`](../decisions/0000-record-decisions.decision.md)
+- How decisions are recorded, and what belongs in one → [`decisions/README.md`](../decisions/README.md)
 - _(add durable policies and choices under `decisions/NNNN-short-title.decision.md`)_
 
 ## Task → Reference
 
+- What belongs in a reference doc, and what does not → [`reference/README.md`](../reference/README.md)
 - Set up the environment on a new PC → [`reference/setup.ref.md`](../reference/setup.ref.md)
 - _(target repo: add system, connector, and lifecycle docs under `reference/*.ref.md`)_
 
 ## Task → Flows
 
+- What a flow is, its lifecycle, and the rules for writing one → [`flows/README.md`](../flows/README.md)
 - _(target repo: list repeatable procedures under `flows/<flow>.flow.md` here)_
 
 ## Task → Skills

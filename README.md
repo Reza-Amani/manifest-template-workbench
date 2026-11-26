@@ -107,7 +107,7 @@ The workbench learns from the coding template mostly once, at the start. Drift a
 
 - Vocabulary: [`terms.rule.md`](.manifest/rules/terms.rule.md) (mission, flow, run, check, gate, trigger, autonomy level, source).
 - Layout and routing: [`manifest-structure.rule.md`](.manifest/rules/manifest-structure.rule.md) and [`routing.rule.md`](.manifest/rules/routing.rule.md).
-- How decisions are recorded: [`0000-record-decisions.decision.md`](.manifest/decisions/0000-record-decisions.decision.md).
+- How decisions are recorded: [`decisions/README.md`](.manifest/decisions/README.md).
 - The imports listed above.
 - Initial idea for the flow format, `run-flow`, and `capture-flow`: [`flow.initial.md`](.manifest/plans/flow.initial.md).
 

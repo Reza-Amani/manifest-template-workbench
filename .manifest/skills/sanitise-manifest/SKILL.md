@@ -14,7 +14,7 @@ The manifest should end smaller and sharper than it started. Work autonomously: 
 ## Inputs and Scope
 
 - Use the repository named by the user, or the sole unambiguous target in the workspace. Ask if several repositories could be the target; do not assume the template repository is the target.
-- Read the target's root `AGENTS.md`, [`routing.rule.md`](../../rules/routing.rule.md), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), and decision policy ([`0000-record-decisions.decision.md`](../../decisions/0000-record-decisions.decision.md)) before editing. Follow the target's conventions, not a fresh copy of this template.
+- Read the target's root `AGENTS.md`, [`routing.rule.md`](../../rules/routing.rule.md), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), and decision policy ([`decisions/README.md`](../../decisions/README.md)) before editing. Follow the target's conventions, not a fresh copy of this template.
 - Audit the canonical files under `.manifest/`, plus root `AGENTS.md` and `README.md`. Do not edit `.agents/skills/`; it only holds links to `.manifest/skills/`.
 - Inspect existing changes and preserve unrelated work. Limit edits to manifest documents and affected links or routing entries.
 - Treat these as records, not manifest text. Do not edit them to make a document true:

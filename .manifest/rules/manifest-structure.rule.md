@@ -38,7 +38,7 @@ and no `.manifest/AGENTS.md`.
     └── scripts/              # sync-skill-links.ps1 / .sh
 ```
 
-Create on-demand folders (`outputs/review/`, `.manifest/plans/archive/`) only when needed. Git does not track empty folders, so a folder appears once it holds a real file; do not add placeholder files.
+`docs/`, `outputs/`, `runs/`, `decisions/`, `reference/`, `flows/`, and `findings/` each have a short `README.md` that explains the folder to people. Create on-demand folders (`outputs/review/`, `.manifest/plans/archive/`) only when needed. Git does not track empty folders, so a folder appears once it holds a real file; do not add placeholder files.
 
 ## Top-Level Folders
 
@@ -93,7 +93,7 @@ Project-wide rules and the routing map (`<category>.rule.md`).
 
 ### `decisions/`
 Durable policies, vendor or tool choices, thresholds, and why they were chosen
-(`NNNN-short-title.decision.md`). Decisions override generic conventions. What belongs in a decision, and what does not, is set by [`0000-record-decisions.decision.md`](../decisions/0000-record-decisions.decision.md).
+(`NNNN-short-title.decision.md`). Decisions override generic conventions. What belongs in a decision, and what does not, is set by [`decisions/README.md`](../decisions/README.md).
 
 ### `reference/`
 Descriptive mechanics written for agents (`*.ref.md`): external systems, data
@@ -193,9 +193,9 @@ Never ignore `.manifest/`.
 | Folder | Naming pattern |
 | --- | --- |
 | `rules/` | `<category>.rule.md` |
-| `decisions/` | `NNNN-short-title.decision.md` |
-| `reference/` | `*.ref.md` (including `setup.ref.md`) |
-| `flows/` | `<flow>.flow.md` (optional `<flow>/` folder only when needed) |
+| `decisions/` | `NNNN-short-title.decision.md`, numbered from `0001` (plus `README.md`) |
+| `reference/` | `*.ref.md` (including `setup.ref.md`, plus `README.md`) |
+| `flows/` | `<flow>.flow.md` (optional `<flow>/` folder only when needed, plus `README.md`) |
 | `skills/` | `<skill>/SKILL.md` |
 | `personas/` | `<role>.agent.md` |
 | `plans/` | `*.initial.md` / `*-initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.manager.md`, `backlog.plan.md` |

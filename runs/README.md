@@ -1,0 +1,42 @@
+# Runs
+
+**Records of flow runs**, and the **state each flow carries** from one run to the next. A run is one execution of a flow.
+
+People read this folder to see what happened. Agents read it to pick up where the last run stopped.
+
+## Layout
+
+One folder per flow, named after the flow file in [`.manifest/flows/`](../.manifest/flows/):
+
+```text
+runs/
+└── <flow>/
+    ├── <run records>      # one per run
+    └── <state>            # carry-over state, or a pointer to it
+```
+
+## What a run record holds
+
+- the inputs used,
+- the steps ticked off,
+- the check results,
+- any deviations from the flow,
+- a short retro: what went well and what should change.
+
+During a run, the agent does not change the flow. It logs deviations here and proposes changes afterwards.
+
+## Carry-over state
+
+State is what the next run needs to know. For example: the last item processed, or items carried over from yesterday. A run that fails halfway uses it to restart without doing anything twice.
+
+If the real state lives outside the repo (in a system or a spreadsheet), keep only a short pointer to it here.
+
+## Sensitive data
+
+Run records often touch personal or financial data. Follow the repo's data-handling rule, if it has one: summarise or point to data instead of copying it. Each repo decides whether `runs/` is tracked in git or gitignored.
+
+## What does not belong here
+
+- The flow itself → [`.manifest/flows/`](../.manifest/flows/)
+- Deliverables, and items waiting for approval → [`outputs/`](../outputs/)
+- An investigation into a failed run → [`.manifest/findings/`](../.manifest/findings/)
