@@ -9,6 +9,7 @@ Dedicated instructions for setting up this workbench environment on a new PC.
 
 - Required software, CLIs, runtimes, or IDE extensions:
   - _(list exact tools and minimum versions)_
+  - VS Code offers the recommended extensions in [`.vscode/extensions.json`](../../.vscode/extensions.json) when the repo is opened.
 
 ## Credentials and Environment Variables
 

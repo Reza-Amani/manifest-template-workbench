@@ -25,6 +25,7 @@ and no `.manifest/AGENTS.md`.
 ├── runs/                     # flow run records and per-flow carry-over state
 ├── scratch/                  # temporary working files (gitignored)
 ├── .agents/skills/           # discovery shim: junctions only (gitignored)
+├── .vscode/extensions.json   # recommended editor extensions
 └── .manifest/
     ├── rules/                # global rules and routing map
     ├── decisions/            # durable policies and choices (*.decision.md)
@@ -33,12 +34,11 @@ and no `.manifest/AGENTS.md`.
     ├── skills/               # meta-skills that operate the workbench (<skill>/SKILL.md)
     ├── personas/             # role-specific agent instructions (*.agent.md)
     ├── plans/                # missions, flow-building plans, and backlog
-    ├── findings/             # dated analyses and investigations (on demand)
+    ├── findings/             # dated analyses and investigations
     └── scripts/              # sync-skill-links.ps1 / .sh
 ```
 
-Create on-demand folders (`outputs/review/`, `.manifest/findings/`,
-`.manifest/plans/archive/`) only when needed.
+Create on-demand folders (`outputs/review/`, `.manifest/plans/archive/`) only when needed.
 
 ## Top-Level Folders
 
@@ -87,7 +87,7 @@ Project-wide rules and the routing map (`<category>.rule.md`).
 
 ### `decisions/`
 Durable policies, vendor or tool choices, thresholds, and why they were chosen
-(`*.decision.md`). Decisions override generic conventions.
+(`NNNN-short-title.decision.md`). Decisions override generic conventions. What belongs in a decision, and what does not, is set by [`0000-record-decisions.decision.md`](../decisions/0000-record-decisions.decision.md).
 
 ### `reference/`
 Descriptive mechanics written for agents (`*.ref.md`): external systems, data
@@ -170,13 +170,13 @@ Never ignore `.manifest/`.
 | Folder | Naming pattern |
 | --- | --- |
 | `rules/` | `<category>.rule.md` |
-| `decisions/` | `*.decision.md` |
+| `decisions/` | `NNNN-short-title.decision.md` |
 | `reference/` | `*.ref.md` (including `setup.ref.md`) |
 | `flows/` | `<flow>.flow.md` (optional `<flow>/` folder only when needed) |
 | `skills/` | `<skill>/SKILL.md` |
 | `personas/` | `<role>.agent.md` |
 | `plans/` | `*.initial.md` / `*-initial.md`, `*.master.md`, `*.spec.md`, `*.planning.md`, `*.criteria.md`, `*.manager.md`, `backlog.plan.md` |
-| `findings/` | `YYYY-MM-DD-topic.md` |
+| `findings/` | `YYYY-MM-DD-topic.md` (plus `README.md`) |
 | `scripts/` | `<verb>-<noun>.ps1` / `.sh` |
 
 ## Discovery Flow

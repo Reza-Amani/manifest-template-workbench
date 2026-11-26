@@ -28,6 +28,7 @@ its routing.** Read only what the current task needs; do not bulk-read
 - **Keep docs in sync.** If your change makes a reference, flow, or rule wrong, or you discover a flaw in any of them,
   fix it in the same session and notify the user. See
   [`.manifest/rules/manifest-structure.rule.md`](.manifest/rules/manifest-structure.rule.md).
+- **Do not hard-wrap Markdown prose.** Write each paragraph (or each sentence) on one line, and never reflow existing text you didn't change.
 - **Domain terms and vocabulary.** Follow
   [`.manifest/rules/terms.rule.md`](.manifest/rules/terms.rule.md).
 - **Respect authority limits.** Never take irreversible or external actions

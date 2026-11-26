@@ -16,7 +16,8 @@ For project-wide mandates, see root [`AGENTS.md`](../../AGENTS.md).
 
 ## Task → Decisions
 
-- _(add durable policies and choices under `decisions/*.decision.md`)_
+- How decisions are recorded, and what belongs in one → [`decisions/0000-record-decisions.decision.md`](../decisions/0000-record-decisions.decision.md)
+- _(add durable policies and choices under `decisions/NNNN-short-title.decision.md`)_
 
 ## Task → Reference
 
@@ -30,6 +31,10 @@ For project-wide mandates, see root [`AGENTS.md`](../../AGENTS.md).
 ## Task → Skills
 
 - Re-pitch an unclear reply with brief context, plain language, and file links → [`skills/re-pitch`](../skills/re-pitch/SKILL.md)
+- Clean up, deduplicate, or de-bloat the whole manifest → [`skills/sanitise-manifest`](../skills/sanitise-manifest/SKILL.md)
+- Review and clean up one decision → [`skills/sanitise-decision`](../skills/sanitise-decision/SKILL.md)
+- Review and clean up one reference doc → [`skills/sanitise-ref`](../skills/sanitise-ref/SKILL.md)
+- Create a new private GitHub repo, optionally as a workbench → [`skills/create-github-repo`](../skills/create-github-repo/SKILL.md)
 - _(add workbench meta-skills under `skills/<skill>/SKILL.md` here)_
 
 ## Task → Personas
@@ -45,8 +50,10 @@ For project-wide mandates, see root [`AGENTS.md`](../../AGENTS.md).
 ## Task → Plans
 
 - Flow format, `run-flow` selection, and `capture-flow` initial idea → [`plans/flow.initial.md`](../plans/flow.initial.md)
-- _(add active missions, flow-building plans, and `plans/backlog.plan.md` here)_
+- Backlog: immediate work, flows to build, and deferred ideas → [`plans/backlog.plan.md`](../plans/backlog.plan.md)
+- _(add active missions and flow-building plans here)_
 
 ## Task → Findings
 
+- What a finding is and how to write one → [`findings/README.md`](../findings/README.md)
 - _(add dated investigations under `findings/YYYY-MM-DD-topic.md` when created)_

@@ -1,0 +1,89 @@
+---
+name: sanitise-manifest
+description: "Sanitise or sanitize a target workbench's manifest: repair duplicate, outdated, conflicting, or misplaced information; de-bloat decisions by moving mechanics, procedures, recommendations, and future ideas to their proper homes; trim fluff. Use when asked to clean up, deduplicate, audit, shorten, or de-bloat a manifest or its decisions."
+---
+
+# Sanitise Manifest
+
+Repair the target repository's manifest in place. Keep one authoritative home for each fact, preserve decision intent, and leave less text to maintain. This is a repair workflow, not just a report or a template upgrade.
+
+The manifest should end smaller and sharper than it started. Work autonomously: make obvious repairs without asking, and do not narrate them as you go.
+
+**Persona:** Run as the [`manifester`](../../personas/manifester.agent.md).
+
+## Inputs and Scope
+
+- Use the repository named by the user, or the sole unambiguous target in the workspace. Ask if several repositories could be the target; do not assume the template repository is the target.
+- Read the target's root `AGENTS.md`, [`routing.rule.md`](../../rules/routing.rule.md), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), and decision policy ([`0000-record-decisions.decision.md`](../../decisions/0000-record-decisions.decision.md)) before editing. Follow the target's conventions, not a fresh copy of this template.
+- Audit the canonical files under `.manifest/`, plus root `AGENTS.md` and `README.md`. Do not edit `.agents/skills/`; it only holds links to `.manifest/skills/`.
+- Inspect existing changes and preserve unrelated work. Limit edits to manifest documents and affected links or routing entries.
+- Treat these as records, not manifest text. Do not edit them to make a document true:
+  - originals in `docs/`;
+  - run records and carry-over state in `runs/`;
+  - deliverables and review items in `outputs/`.
+- A flow is a procedure. You may fix its wording, links, and placement. A change to what it does (steps, inputs, gates, checks, trigger, status, or autonomy level) needs the user's agreement. Never edit a flow while a run of it is in progress.
+
+## Procedure
+
+### 1. Inventory and Compare
+
+List every document under `.manifest/`, including files absent from routing. Review them in small topic groups rather than loading everything at once. Cover each group's decisions, rules, references, flows, and skills together; keep a short working list of issues and canonical owners across groups. Treat `AGENTS.md` and `routing.rule.md` as part of the audit.
+
+Look for repeated facts or procedures, incompatible instructions, stale paths, systems, or accounts, obsolete descriptions, misplaced sections, and unnecessary prose. Distinguish current guidance from examples, proposals, and dated history. Old age, an unlinked file, or different wording alone does not prove a defect.
+
+Also look for content that must not be in the manifest at all: secret values (record credentials by env-var name only) and personal or financial data copied from `runs/`, `outputs/`, or `docs/` (point to it instead, and follow the target's data-handling rule when present).
+
+For each candidate repair, identify the source, evidence, intended canonical home, and any readers or links affected. Check evidence only as needed to verify a concrete claim: flows, recent run records, `docs/` originals, scripts, and read-only checks against a source when access exists. Never write to an outside system, send anything, or take an action the authority rule gates in order to verify a claim.
+
+### 2. Resolve by Authority and Evidence
+
+- **Duplicates:** merge unique, still-valid information into the owning document; replace other copies with short links only where discovery needs them. Prefer an existing owner over creating another file.
+- **Outdated mechanics:** correct references using verified evidence. Remove obsolete instructions only when their replacement or lack of relevance is established.
+- **Conflicts:** follow the target's authority rules and decision status or explicit supersession chain, not file timestamps. Accepted decisions govern intended behaviour; flows, run records, and the source systems show current practice. If they disagree, describe the gap accurately and flag it, rather than silently changing the decision, the flow, or claiming practice complies.
+- **Autonomy:** make obvious repairs on your own judgment, including moving clearly misplaced content out of a decision. Ask only when a repair would change what a decision requires, change what a flow does, or rests on a fact you cannot verify. Collect those few questions for the final summary instead of interrupting. Do not invent facts, choose between equally authoritative decisions, or accept a proposal on the user's behalf.
+
+### 3. Keep Decisions to Decisions
+
+Inspect every decision section, not just its title. A decision is bloated when it also carries current mechanics, step-by-step procedures, account or connector detail, inventories, advisory preferences, interim habits, or future ideas.
+
+Apply the commitment test to each passage. Keep it in the decision when it states a choice the workbench committed to (a policy, a vendor or tool choice, a threshold, a cadence), or supplies the context, trade-offs, constraints, or consequences needed to understand that choice. Interim and reversible decisions still pass. Guidance an agent could reasonably set aside within an ordinary task does not; neither does detail that merely mentions a system or tool. Move what fails the test to its proper home under the target's placement rules, without inventing new document types:
+
+| Content found in a decision | Home |
+| --- | --- |
+| How a system, source, account, or connector is set up; env-var names; inventories | `reference/*.ref.md` |
+| Recommended defaults and "best way for now" guidance | `reference/*.ref.md`, worded plainly as guidance rather than a requirement |
+| Operator or new-PC setup how-to | `reference/setup.ref.md` or another `reference/*.ref.md` |
+| Workbench-wide laws (such as authority limits or data handling) or canonical terms | `rules/` |
+| Steps of a repeatable domain procedure | `flows/<flow>.flow.md` (with the user's agreement) |
+| Procedures that operate the workbench | `skills/<skill>/SKILL.md` |
+| Future idea or improvement worth keeping | `plans/backlog.plan.md`, or a new initial plan under `plans/` |
+| Evidence from an investigation or measurement | `findings/` |
+
+Relocation is not preservation. Delete stale, self-evident, or low-value material instead of rehoming it, and prefer an existing owner over a new file. Verify extracted mechanics against current evidence before presenting them as current, and keep the reasoning that makes a decision understandable.
+
+Preserve decision numbers, statuses, supersession links, and historical context. Extraction leaves the decision itself intact, so it is neither a decision change nor grounds for a replacement decision. Demoting an accepted requirement to advice, or altering what a decision requires, follows the target's supersession process and needs user confirmation. Where the target forbids editing accepted decisions outright, leave those bodies intact and list the proposed extractions in the summary.
+
+Where the target documents decision authority, make sure it separates the binding choice from the claims around it: accepted decisions govern flows and practice within their scope, factual claims and assumptions inside a decision stay open to verification, and agents may propose a superseding decision with evidence instead of treating every sentence as settled. Correct that wording in place; do not add a document for it.
+
+### 4. Trim and Repair Discovery
+
+Remove filler, repeated introductions, redundant examples, and restatements of linked authority. Prefer short, direct sentences. Keep necessary caveats, safety checks, gates, rationale, and actionable detail; brevity is not a word quota. Do not split a small coherent document into many tiny files.
+
+Hold the line on volume. Do not add framing, transitional prose, migration notes, or fresh caveats to justify a repair, and do not let a move turn two lines of decision text into a page elsewhere.
+
+Preserve plan progress, checkboxes, and historical records. Do not rewrite archives as current guidance, archive active work, or delete files in `scratch/`. Report issues in protected records (`docs/`, `runs/`, `outputs/`, archived plans) rather than changing them.
+
+Delete an editable duplicate file only after preserving its useful content and updating incoming links. Repair relative paths, section anchors, routing, and affected entry points in the same change. Search for both the old path and distinctive section names to catch non-link references. If a skill folder was added, renamed, or removed, rebuild the discovery shim with `.manifest/scripts/sync-skill-links.ps1` / `.sh`.
+
+### 5. Verify and Summarise
+
+- Review the diff for lost meaning, accidental decision changes, changes to what a flow does, and unrelated edits. Each repair must have an evidence-based reason.
+- Confirm the manifest did not grow: no new document that an existing owner could have absorbed, and no section that only restates what it replaced.
+- Check moved content has one canonical home, remaining references resolve, routing points to the right documents, and skill frontmatter remains valid.
+- Confirm no secret values or copied personal or financial data remain in the manifest.
+- Run the target's relevant documentation checks and whitespace check. Report unavailable checks and inaccessible files or sources instead of claiming full coverage.
+- Recheck repaired topic groups for remaining duplication or contradictions; do not broaden the task into rewriting flows or redesigning the workbench.
+
+## Output
+
+Leave the repaired files in the target repository. Give a brief summary of what was consolidated, corrected, moved, or removed, followed by verification results and a short closing list of anything that needs the user: unresolved issues, blocked extractions, proposed flow changes, and proposed decision changes, each with its path and the decision needed. State any coverage exclusions. Do not add a permanent audit report unless requested.
