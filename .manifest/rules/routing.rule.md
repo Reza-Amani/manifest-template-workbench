@@ -29,11 +29,18 @@ For project-wide mandates, see root [`AGENTS.md`](../../AGENTS.md).
 
 ## Task → Skills
 
+- Re-pitch an unclear reply with brief context, plain language, and file links → [`skills/re-pitch`](../skills/re-pitch/SKILL.md)
 - _(add workbench meta-skills under `skills/<skill>/SKILL.md` here)_
 
 ## Task → Personas
 
-- _(add role personas under `personas/<role>.agent.md` here)_
+- `plain-speaker` — short, complete replies in plain English →
+  [`personas/plain-speaker.agent.md`](../personas/plain-speaker.agent.md)
+- `manifester` — manifest keeper who writes and fixes manifest docs in plain
+  English → [`personas/manifester.agent.md`](../personas/manifester.agent.md)
+- `delegator` — user-invoked when a heavy model orchestrates a mission or
+  flow-building session and hands volume work to cheaper subagents →
+  [`personas/delegator.agent.md`](../personas/delegator.agent.md)
 
 ## Task → Plans
 
