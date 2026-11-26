@@ -34,7 +34,7 @@ and no `.manifest/AGENTS.md`.
     ├── personas/             # role-specific agent instructions (*.agent.md)
     ├── plans/                # missions, flow-building plans, and backlog
     ├── findings/             # dated analyses and investigations (on demand)
-    └── scripts/              # scripts that maintain the manifest itself
+    └── scripts/              # sync-skill-links.ps1 / .sh
 ```
 
 Create on-demand folders (`outputs/review/`, `.manifest/findings/`,
@@ -70,7 +70,9 @@ Gitignored discovery shim holding one junction (on Windows, requiring no admin
 elevation or Developer Mode; relative symlink on macOS/Linux) per discoverable
 skill so IDEs and agent tools find them as `.agents/skills/<name>/SKILL.md`.
 Canonical files stay in `.manifest/skills/`. Flows are **not** linked here; they
-are executed via `run-flow`. Rebuilt by a script in `.manifest/scripts/`.
+are executed via `run-flow`. Rebuild it with
+`.manifest/scripts/sync-skill-links.ps1` / `.sh` after a skill folder is added,
+renamed, or removed.
 
 ## Manifest Folders (`.manifest/`)
 
@@ -125,8 +127,8 @@ analyses (`YYYY-MM-DD-topic.md`). Durable policies that follow go in
 `decisions/`; durable system facts go in `reference/`.
 
 ### `scripts/`
-Scripts that maintain the manifest itself (such as rebuilding `.agents/skills/`),
-using `.ps1` for Windows and `.sh` for macOS/Linux.
+Scripts that maintain the manifest itself, such as the discovery-shim builder
+`sync-skill-links.ps1` / `.sh`. Use `.ps1` on Windows and `.sh` on macOS/Linux.
 
 ## Placement Rules
 

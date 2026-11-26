@@ -12,7 +12,9 @@ The workspace has two areas:
   skills, personas, plans, findings, and manifest scripts.
 - **`.agents/skills/`** — gitignored discovery shim holding one junction (on
   Windows; relative symlink on macOS/Linux) per discoverable skill. Nothing else
-  lives there.
+  lives there. After adding, renaming, or removing a skill folder, rebuild it
+  with `.manifest/scripts/sync-skill-links.ps1` (Windows) or `.sh`
+  (macOS/Linux).
 
 **Before acting, read
 [`.manifest/rules/routing.rule.md`](.manifest/rules/routing.rule.md) and follow

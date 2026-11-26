@@ -19,8 +19,8 @@ Here, we record how to obtain credentials and set environment variables.
 `.agents/skills/` is gitignored and starts empty on a fresh clone. It uses
 directory junctions on Windows (no Developer Mode or admin elevation needed) and
 relative symlinks on macOS/Linux, pointing only to `.manifest/skills/<skill>/`.
-Once the manifest script is in `.manifest/scripts/`, run it from the repo root
-after cloning and after adding, renaming, or removing a skill:
+Rebuild it from the repo root after cloning and after adding, renaming, or
+removing a skill:
 
 ```powershell
 .\.manifest\scripts\sync-skill-links.ps1

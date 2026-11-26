@@ -22,7 +22,8 @@ agent output.
 - **manifest** — the tracked files under `.manifest/`.
 - **discovery shim** — the gitignored `.agents/skills/` directory holding one
   junction (on Windows; relative symlink on macOS/Linux) per discoverable skill
-  so IDEs and agent tools can find them.
+  so IDEs and agent tools can find them, built by
+  `.manifest/scripts/sync-skill-links.ps1` / `.sh`.
 
 ## Workbench work concepts
 
