@@ -21,14 +21,15 @@ gives agents:
 
 - durable context about the work, the systems it touches, and the decisions
   behind it;
-- a spec-driven way to plan work, in the spirit of the coding template;
+- a methodicall way to plan work, in the spirit of SDD in the coding template;
 - a way to learn procedures from the human, practise them safely, and then
   run them reliably, with autonomy that grows as trust is earned;
+- a structured place to keep the human facing documents that can be jointly used by agents, in place.
 - clear limits on actions that cannot be undone or that reach the outside
   world.
 
-It should share as much as possible with the coding template (personas,
-rules, routing, sanitise skills, scripts) so the two do not drift apart.
+It may borrow as much as possible from the coding template; maybe personas,
+rules, routing, sanitise skills, scripts, etc.
 
 ## The kinds of work to support
 
@@ -51,10 +52,9 @@ Why:
 - Real repos move from one kind to another. A one-off project often becomes
   "we will need this every month". With fixed repo types, each such move
   would be a migration.
-- One structure keeps the template smaller and easier to share with the
-  coding template.
+- One structure keeps the template smaller and easier to maintain over time.
 
-At most, the root `AGENTS.md` can carry one line saying what the workbench is
+The root `AGENTS.md` can carry one line saying what the workbench is
 for.
 
 ## Core idea: flows are the source code
@@ -123,8 +123,8 @@ produces outputs.
    role of the coding rule "do not change production code to make tests
    pass".
 4. **State between runs.** Things like the last item processed, or items
-   carried over from yesterday. Coding keeps this in the repo; a workbench
-   needs its own place for it.
+   carried over from yesterday. Coding keeps this in the repo. a workbench
+   needs its own place for it; later, we decide if the state sits inside repo or not.
 5. **Resumable runs.** A daily run that fails halfway must restart without
    sending anything twice. The coding template's `*.manager.md` checkpoint is
    the model to copy.
@@ -147,16 +147,14 @@ produces outputs.
 ```text
 <repo>/
 ├── AGENTS.md
-├── .team_manifest/     # as in the coding template: adr, rules (+ authority.rule.md),
+├── .manifest/     # as in the coding template: adr, rules (+ authority.rule.md), plans (missions and flow-building), findings, learning, scratch, meta skills
 │                       # personas, guides, backlog
-├── .local_manifest/    # as in the coding template: plans (missions and flow-building),
-│                       # findings, learning, scratch, meta skills
 ├── flows/<flow>/       # the "source code": SKILL.md (status, trigger, autonomy),
 │                       # checks.md, notes.md
 ├── runs/<flow>/        # YYYY-MM-DD.md run records
 ├── state/              # what carries over between runs
 ├── outputs/            # deliverables, or pointers to where they live
-└── inbox.md            # approvals and handoffs left by unattended runs
+└── inbox/              # approvals and handoffs left by unattended runs
 ```
 
 Notes:
@@ -174,7 +172,7 @@ Notes:
 
 To be worked out later. First candidates:
 
-- **Likely shared as-is or with light edits:** the `plain-speaker`,
+- **Likely shared with light edits:** the `plain-speaker`,
   `manifester`, and `delegator` personas; the routing, terms, and
   manifest-structure rules; `findings/`, `learning/`, the backlog, and
   `scratch/`; the `sync-skill-links` scripts; the sanitise skills; `re-pitch`;
@@ -187,12 +185,8 @@ To be worked out later. First candidates:
 - **Coding only:** the `pr-*` skills, `review-changes`, and
   `example-add-module`.
 
-Naming risk: if `adr/` is renamed to `decisions/` here, shared skills such as
-`sanitise-adr` drift apart. A cheap way out is to keep the `adr/` folder name
-and define it in the workbench terms as "decision record".
 
-Decide early whether the two templates sync from a shared core, or whether
-the workbench takes shared items from the coding template.
+The workbench learns from the coding template mostly once at the start. Drifting after that is inevitable. Any future addition to one that is applicable to the other can be imported to the other one manually.
 
 ## Where to start (proposed order)
 
@@ -220,6 +214,3 @@ the workbench takes shared items from the coding template.
 2. **Who triggers runs?** Either a human in an IDE session ("do today's run")
    or unattended scheduled agents. Unattended runs make the inbox and gates
    essential.
-3. **Team use.** Will several people run the same flows? If so, run records
-   and state must be shared and tracked. In the coding template, plans are
-   personal; in a workbench, yesterday's run record is the handover.
