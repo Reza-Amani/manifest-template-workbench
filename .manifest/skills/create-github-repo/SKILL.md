@@ -215,7 +215,7 @@ Check whether `<destination>/<repo-name>/` is already a workspace root (the agen
 #### 8b. Apply the workbench template
 
 1. Confirm the workspace has **both** this template repo and the new repo as roots. If still ambiguous, ask which folder is the target.
-2. Run the `apply-workbench-template` skill from this template, with the repo just created as the **target repo**. If that skill is not in this template yet, stop and tell the user the repo is ready but the template must be applied by hand.
+2. Run the [`apply-workbench-template`](../apply-workbench-template/SKILL.md) skill from this template, with the repo just created as the **target repo**.
 3. Run it as the Manifester persona.
 
 ## Completion checks

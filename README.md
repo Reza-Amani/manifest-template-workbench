@@ -99,7 +99,7 @@ The full layout, naming, and placement rules live in [`manifest-structure.rule.m
 
 The workbench learns from the coding template mostly once, at the start. Drift after that is expected. A later addition to one template that also suits the other is imported by hand.
 
-- **Already imported, lightly edited:** the `plain-speaker`, `manifester`, and `delegator` personas; the routing, terms, and manifest-structure rules; `findings/`; the backlog; the `sync-skill-links` scripts; the sanitise skills (`sanitise-decision` replaces `sanitise-adr`); `re-pitch`; and `create-github-repo`.
+- **Already imported, lightly edited:** the `plain-speaker`, `manifester`, and `delegator` personas; the routing, terms, and manifest-structure rules; `findings/`; the backlog; the `sync-skill-links` scripts; the sanitise skills (`sanitise-decision` replaces `sanitise-adr`); `re-pitch`; `create-github-repo`; and the `apply-workbench-template` and `sync-workbench-template` skills.
 
 ## Status and roadmap
 
@@ -126,4 +126,10 @@ The workbench learns from the coding template mostly once, at the start. Drift a
 
 ## Getting started
 
-There is no apply skill yet. For now, the [`create-github-repo`](.manifest/skills/create-github-repo/SKILL.md) skill creates a new private repo and can copy this template into it. Open both repos in one workspace and ask the agent to run it. After cloning any workbench, rebuild the discovery shim as described in [`setup.ref.md`](.manifest/reference/setup.ref.md).
+Open this template repo and your target repo in the same workspace, then use:
+
+- [`apply-workbench-template`](.manifest/skills/apply-workbench-template/SKILL.md) — bootstrap a new, semi-empty, or existing repo into the workbench layout (moving approved existing files into `docs/` or `.manifest/`).
+- [`sync-workbench-template`](.manifest/skills/sync-workbench-template/SKILL.md) — pull recent workbench advances into a target repo that already has `.manifest/`, without undoing local changes.
+- [`create-github-repo`](.manifest/skills/create-github-repo/SKILL.md) — create a new private GitHub repo first and then apply this template to it.
+
+After cloning any workbench, rebuild the discovery shim as described in [`setup.ref.md`](.manifest/reference/setup.ref.md).

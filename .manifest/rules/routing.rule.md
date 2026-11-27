@@ -37,6 +37,8 @@ For project-wide mandates, see root [`AGENTS.md`](../../AGENTS.md).
 - Review and clean up one decision → [`skills/sanitise-decision`](../skills/sanitise-decision/SKILL.md)
 - Review and clean up one reference doc → [`skills/sanitise-ref`](../skills/sanitise-ref/SKILL.md)
 - Create a new private GitHub repo, optionally as a workbench → [`skills/create-github-repo`](../skills/create-github-repo/SKILL.md)
+- Apply this workbench template to an empty or existing target repo → [`skills/apply-workbench-template`](../skills/apply-workbench-template/SKILL.md)
+- Sync recent workbench template advances into an existing target repo → [`skills/sync-workbench-template`](../skills/sync-workbench-template/SKILL.md)
 - _(add workbench meta-skills under `skills/<skill>/SKILL.md` here)_
 
 ## Task → Personas
