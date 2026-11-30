@@ -115,7 +115,7 @@ The workbench learns from the coding template mostly once, at the start. Drift a
 
 1. **Lifecycle reference.** The workbench version of the coding template's `planning-flow.ref.md`: the mission, flow, and run lifecycles and how they connect.
 2. **Authority and data-handling rules.** The shape of `authority.rule.md` and `data-handling.rule.md` that each target repo fills in with its own limits.
-3. **Skills:** `grill-to-spec` with the "will this happen again?" fork; `run-flow` (load state → steps with checkpoints → checks → run record → retro); `capture-flow`; `trial-run`; `promote-flow`; `review-runs` (fold lessons from runs back into flows).
+3. **Skills:** `flow-run` (load state → steps with checkpoints → checks → run record → retro); `flow-capture`; `trial-run`; `promote-flow`; `review-runs` (fold lessons from runs back into flows).
 4. **Pilot with real cases** before polishing.
 
 **Open questions:**
