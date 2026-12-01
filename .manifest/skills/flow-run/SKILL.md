@@ -1,7 +1,7 @@
 ---
-
-## name: flow-run
-description: "Execute a workbench flow (*.flow.md) safely with status and mode checks, in-chat gate confirmations, live resumable run records in runs//, verification checks, and optional carry-over state. Use when the user invokes /flow-run, @-mentions a *.flow.md file to run, or asks to run, resume, or test a repeatable procedure or flow."
+name: flow-run
+description: "Execute a workbench flow (*.flow.md) safely with status and mode checks, in-chat gate confirmations, live resumable run records in runs/<flow>/, verification checks, and optional carry-over state. Use when the user invokes /flow-run, @-mentions a *.flow.md file to run, or asks to run, resume, or test a repeatable procedure or flow."
+---
 
 # Flow Run
 
@@ -9,7 +9,7 @@ Execute an existing [`flow`](../../flows/README.md) (`*.flow.md`) safely, keep a
 
 **Personas:** Speak to the user as [`plain-speaker`](../../personas/plain-speaker.agent.md) — short replies, main point first, common words, and defined terms from [`terms.rule.md`](../../rules/terms.rule.md). If [`delegator`](../../personas/delegator.agent.md) is active, the main agent keeps the `run` record, checkpoints, `gate` confirmations, and outside or irreversible actions; subagents do read-only or draft work only.
 
-> **Scope:** `flow-run` runs a flow as written and never edits `<flow>.flow.md` during a `run`. To create or change a flow from a prompt, use [`flow-write`](../flow-write/SKILL.md). To fold a session's lessons into a flow after the `run`, use `flow-capture`.
+> **Scope:** `flow-run` runs a flow as written and never edits `<flow>.flow.md` during a `run`. To create or change a flow from a prompt, use [`flow-write`](../flow-write/SKILL.md). To fold a session's lessons into a flow after the `run`, use [`flow-capture`](../flow-capture/SKILL.md).
 
 ## Procedure
 
@@ -29,7 +29,7 @@ Read root [`AGENTS.md`](../../../AGENTS.md), [`routing.rule.md`](../../rules/rou
 
 Pick the target flow in `.manifest/flows/*.flow.md` using one of three paths:
 
-1. **Interactive picker (no flow specified):** Scan `.manifest/flows/*.flow.md` (and `routing.rule.md`). If no flows exist yet, say so plainly and point to [`flow-write`](../flow-write/SKILL.md) or `flow-capture`. Otherwise present available flows with their `[status]` and `description` via `AskQuestion` (put `production` and `trial` flows first; use a numbered list in tools without `AskQuestion`).
+1. **Interactive picker (no flow specified):** Scan `.manifest/flows/*.flow.md` (and `routing.rule.md`). If no flows exist yet, say so plainly and point to [`flow-write`](../flow-write/SKILL.md) or [`flow-capture`](../flow-capture/SKILL.md). Otherwise present available flows with their `[status]` and `description` via `AskQuestion` (put `production` and `trial` flows first; use a numbered list in tools without `AskQuestion`).
 2. `@` **mention:** Use the `@`-mentioned `.manifest/flows/<flow>.flow.md` directly.
 3. **Plain name or natural-language request:** Match against `routing.rule.md` and `.manifest/flows/*.flow.md`. If more than one flow could match, confirm the choice via `AskQuestion`.
 
@@ -37,17 +37,17 @@ Once chosen, read `<flow>.flow.md`, its linked `.manifest/reference/*.ref.md` an
 
 ### 2. Check Status, Authority Limits, and Execution Mode
 
-Set the `run` rules from the flow's `status`, `authority.rule.md` (when present), and any mode request in the user's invocation:
+Set the `run` rules from the flow's `status` (canonical runtime definition below), `authority.rule.md` (when present), and any mode request in the user's invocation:
 
-- `draft`**:** Warn the user that the flow is in `draft` status, name any clear risks you see in its steps (such as outside or irreversible actions, missing details, or unverified assumptions), and ask for permission via `AskQuestion` before starting. If the user confirms, run as normal in **supervised** mode.
-- `trial`**:** Run in **supervised** mode only. Every outside or state-changing action needs human confirmation in chat. in case of  **irreversible real-world changes,** an extra explicit confirmation from user is needed (prepare drafts and recommend them or show case dry-run outputs instead to the user, before offering the options).
-- `production`**:** Run in **supervised** mode if the user didn't state otherwise.. Run in **autonomous** mode **only** when the user explicitly permits autonomous execution at invocation time, or promote to autonomous execution later during the session.
-- `retired`**:** Warn the user that the flow is `retired` and ask for confirmation via `AskQuestion`. If confirmed, run in **supervised** mode.
+- **`draft`:** Warn the user that the flow is in `draft` status, name any clear risks you see in its steps (such as outside or irreversible actions, missing details, or unverified assumptions), and ask for permission via `AskQuestion` before starting. If confirmed, run in **supervised** mode. Never run a `draft` flow autonomously.
+- **`trial`:** Run in **supervised** mode by default. Every outside or state-changing action needs human confirmation in chat. Before any **irreversible real-world change**, prepare drafts or showcase dry-run outputs first, recommend reviewing or dry-running them, and get an extra explicit confirmation from the user before offering and executing the real action.
+- **`production`:** Run in **supervised** mode unless the user states otherwise. Run in **autonomous** mode **only** when the user explicitly permits autonomous execution at invocation time, or promotes the `run` to autonomous execution during the session.
+- **`retired`:** Warn the user that the flow is `retired` and ask for confirmation via `AskQuestion`. If confirmed, run in **supervised** mode by default.
 
 How supervised vs autonomous mode handles `gate` stops:
 
-- **Supervised mode:** Stop at every `gate` written in the flow, plus any action requiring approval under `authority.rule.md` (and in `trial`, every outside or state-changing action).
-- **Autonomous mode (**`production` **with explicit permission only):** Skip flow-level `gate` stops. Stop **only** when `authority.rule.md` forbids or gates the action, or when an unexpected error, missing input, or ambiguity blocks safe continuation. Never run `draft`, `trial`, or `retired` flows autonomously; if asked by the user, explain the risks explicitely. if in   `trial` and `retired` user explicitly accepts the risks and wants the autonomous mode, state it in the chat and promote to autonomous mode.
+- **Supervised mode:** Stop at every `gate` written in the flow, plus any action requiring approval under `authority.rule.md` (and in `trial`, every outside or state-changing action, with the extra confirmation above for irreversible changes).
+- **Autonomous mode:** Skip flow-level `gate` stops. Stop **only** when `authority.rule.md` forbids or gates the action, or when an unexpected error, missing input, or ambiguity blocks safe continuation. Never run `draft` flows autonomously (if asked, explain the risks plainly and stay supervised). Do not run `trial` or `retired` flows autonomously by default; if the user asks for autonomous mode on a `trial` or `retired` flow, explain the risks explicitly first, and promote to autonomous mode only if the user explicitly accepts those risks (state the override in chat and record it in the `run` record).
 
 ### 3. Check Unfinished Runs, State, Inputs, and Preconditions
 
@@ -109,8 +109,8 @@ Work through `## Steps & Gates` in order:
 1. **Run checks:** Run every verifiable check under `## Checks` and tick its result with brief evidence in `YYYY-MM-DD-HHmm.run.md`. Confirm deliverables in [`outputs/`](../../../outputs/README.md) match the flow's naming pattern (or pointer rule for large, binary, or sensitive files).
 2. **Update carry-over state:** When the flow uses `## Carry-over State` (or pauses mid-run), update the state or pointer file in `runs/<flow>/` so the next `run` continues without duplicate actions.
 3. **Close the run record:** Fill in `## Retro` (`Went well` and `Should change`), set `status: completed` (or `paused` / `failed`), and add `finished: YYYY-MM-DD HH:mm` in the frontmatter.
-4. **Clean** `scratch/` **and handle** `inputs/`**:** Remove disposable working files created in `scratch/` for this `run`. If the `run` used files in `inputs/` (and the flow did not already handle them), use `AskQuestion` to offer plausible post-run options for those files — such as leaving them untouched, deleting them, or moving them to an archive folder (put "leave untouched" first if the `run` failed or paused) — and carry out the user's choice.
+4. **Clean `scratch/` and handle `inputs/`:** If the `run` completed cleanly with no `Deviations` or `Should change` retro items, remove disposable working files created in `scratch/` for this `run`. If the `run` paused or failed, or recorded `Deviations` or `Should change` items (especially helper scripts, queries, or workarounds in `scratch/` that [`flow-capture`](../flow-capture/SKILL.md) may graduate), keep those `scratch/` files and note their paths in the reply (still remove temporary copies of sensitive `inputs/` data unless needed to resume). If the `run` used files in `inputs/` (and the flow did not already handle them), use `AskQuestion` to offer plausible post-run options for those files — such as leaving them untouched, deleting them, or moving them to an archive folder (put "leave untouched" first if the `run` failed or paused) — and carry out the user's choice.
 5. **Reply in** [`plain-speaker`](../../personas/plain-speaker.agent.md) **style:**
    - Lead with the `run` outcome (`completed`, `paused`, or `failed`), deliverables produced, and check results, linking to `outputs/...` and `runs/<flow>/YYYY-MM-DD-HHmm.run.md`.
-   - Mention any deviations or retro points, and if the `run` revealed a standing improvement for the procedure, suggest updating `<flow>.flow.md` next via `flow-capture` (or [`flow-write`](../flow-write/SKILL.md)).
-   -  If some manifest files deem to need a change, offer that to the user and ask for permission, then apply.
+   - Mention any deviations or retro points, and if the `run` revealed a standing improvement for the procedure, suggest updating `<flow>.flow.md` next via [`flow-capture`](../flow-capture/SKILL.md) (or [`flow-write`](../flow-write/SKILL.md)).
+   - If any manifest files need an update after the `run`, offer that to the user, ask for permission, and apply it if approved.

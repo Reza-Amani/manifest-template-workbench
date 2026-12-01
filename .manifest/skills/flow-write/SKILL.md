@@ -9,7 +9,7 @@ Write a new flow (`*.flow.md`) from a verbal description, or change an existing 
 
 **Personas:** Speak to the user as [`plain-speaker`](../../personas/plain-speaker.agent.md) — short replies, main point first, common words, and defined terms from [`terms.rule.md`](../../rules/terms.rule.md). Write and edit manifest files as [`manifester`](../../personas/manifester.agent.md) — plain English, one fact in one place, smallest surgical edit, unwrapped Markdown prose, and accurate links.
 
-> **Scope:** `flow-write` works from a verbal prompt. When capturing or updating a flow from the steps actually executed in the current exploratory session, use `flow-capture` instead.
+> **Scope:** `flow-write` works from a verbal prompt. When capturing or updating a flow from the steps actually executed in the current exploratory session, use [`flow-capture`](../flow-capture/SKILL.md) instead.
 
 ## Procedure
 
@@ -37,7 +37,7 @@ Choose the mode from the user's prompt and `.manifest/flows/*.flow.md`:
 ### 2. Check Decisions, References, and `library/`
 
 - **Respect decisions and authority limits:** Check relevant `.manifest/decisions/*.decision.md` and `authority.rule.md`. If the requested flow or change conflicts with an accepted decision, flag the mismatch plainly before writing, and consult the user.
--  ****`.manifest/` **files are prefered to be used over** `library/` **files:** If the procedure relies on a raw SOP, manual, diagram, or spreadsheet in `library/` whose reusable facts are not yet in `.manifest/reference/*.ref.md`, ask the user if they want to take time to extract raw facts into an existing or new `*.ref.md` as agent-ready info.  When agent-ready info in manifest is available, flows should point to processed `.manifest/` docs rather than raw `library/` . Never edit `library/` originals.
+- **Prefer `.manifest/` files over `library/` files:** If the procedure relies on a raw SOP, manual, diagram, or spreadsheet in `library/` whose reusable facts are not yet in `.manifest/reference/*.ref.md`, ask the user if they want to take time to extract raw facts into an existing or new `*.ref.md` as agent-ready info. When agent-ready info in `.manifest/` is available, flows should point to processed `.manifest/` docs rather than raw `library/` files. Never edit `library/` originals.
 - **Reuse existing references:** Link to system mechanics, accounts, connectors, and credential env-var names in `.manifest/reference/*.ref.md` instead of copying setup instructions into the flow.
 
 ### 3. Fill Gaps Briefly Before Writing
@@ -49,7 +49,7 @@ State what you understood first so the user confirms rather than repeats themsel
 1. **Inputs & Preconditions:** per-run parameters, files expected in `inputs/` (or `inputs/<flow>/`), outside systems read, and pre-flight checks.
 2. **Gates & Failure Rules:** which outside or irreversible actions need a `gate` (`quick confirm` via `AskQuestion` vs `stop and review` in chat), and when a risky step fails on an item whether to **skip the item and log it** or **stop the run**.
 3. **Outputs & Checks:** where results land (`outputs/` naming pattern and/or outside system) and what verifiable `check` proves the `run` succeeded.
-4. **Trigger, State & Status:** `trigger` (`on-demand`, `schedule`, or `event` — plus the exact schedule or event when not `on-demand`), whether carry-over state in `runs/<flow>/` is truly needed (stateless by default), and starting `status` (`draft` or `trial`).
+4. **Trigger & State:** `trigger` when the prompt implies `schedule` or `event` (plus the exact schedule or event — defaults to `on-demand` without asking otherwise), and whether carry-over state in `runs/<flow>/` is truly needed (stateless by default). Do not ask for starting `status` — default to `draft` unless the user already stated another status.
 
 **In Change mode, keep questions surgical:**
 
@@ -61,9 +61,9 @@ State what you understood first so the user confirms rather than repeats themsel
 Follow the canonical markdown template and rules in [`flows/README.md`](../../flows/README.md):
 
 - **YAML frontmatter:**
-  - `name`: `<flow>` (lowercase letters, numbers, and hyphens, matching `<flow>.flow.md`). 
+  - `name`: `<flow>` (lowercase letters, numbers, and hyphens, matching `<flow>.flow.md`).
   - `description`: one-line plain-English summary for discovery and the `flow-run` picker.
-  - `status`: `draft` | `trial` | `production` | `retired`. Start with draft, unless the user states otherwise.
+  - `status`: `draft` | `trial` | `production` | `retired`. In Create mode, default to `draft` unless the user stated otherwise (user intention wins). In Change mode, keep the existing `status` unless the user asks to change it.
   - `trigger`: `on-demand` | `schedule` | `event`. By default, it is on-demand, unless the briefing from user implies otherwise; in that case, confirm with the user.
   - `state`: optional. Defaults to `none`; include only when the flow carries state across runs. Do not distinguish internal vs external state — even when state data live in an outside system, `runs/<flow>/` holds the pointer to them and is treated as internal state.
 - **Required sections:**

@@ -33,6 +33,7 @@ For project-wide mandates, see root [`AGENTS.md`](../../AGENTS.md).
 ## Task → Skills
 
 - Run, resume, or test a flow with status checks, gates, and a run record → [`skills/flow-run`](../skills/flow-run/SKILL.md)
+- Create a flow from the steps in the current session, or update a flow from a session or run record → [`skills/flow-capture`](../skills/flow-capture/SKILL.md)
 - Create a flow from a verbal description, or change an existing flow from a prompt → [`skills/flow-write`](../skills/flow-write/SKILL.md)
 - Re-pitch an unclear reply with brief context, plain language, and file links → [`skills/re-pitch`](../skills/re-pitch/SKILL.md)
 - Clean up, deduplicate, or de-bloat the whole manifest → [`skills/sanitise-manifest`](../skills/sanitise-manifest/SKILL.md)
@@ -55,7 +56,7 @@ For project-wide mandates, see root [`AGENTS.md`](../../AGENTS.md).
 
 ## Task → Plans
 
-- Flow format and the `flow-run`, `flow-capture`, and `flow-write` initial idea → [`plans/flow.initial.md`](../plans/flow.initial.md)
+- Flow design rationale and open questions → [`plans/flow.initial.md`](../plans/flow.initial.md)
 - Backlog: immediate work, flows to build, and deferred ideas → [`plans/backlog.plan.md`](../plans/backlog.plan.md)
 - _(add active missions and flow-building plans here)_
 

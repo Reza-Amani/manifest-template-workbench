@@ -4,7 +4,7 @@
 
 ## Intention
 
-A workbench does more than store notes—it builds repeatable operational capabilities. Instead of re-explaining the same task in every chat, you can explore a task once with an agent (or describe it in plain language) and turn the winning procedure into a durable flow. Once captured, any fresh session can run that flow reliably, safely, and with a lighter model. A later session can update that flow from the steps just followed (`flow-capture`) or from a prompt ([`flow-write`](../skills/flow-write/SKILL.md)).
+A workbench does more than store notes—it builds repeatable operational capabilities. Instead of re-explaining the same task in every chat, you can explore a task once with an agent (or describe it in plain language) and turn the winning procedure into a durable flow. Once captured, any fresh session can run that flow reliably, safely, and with a lighter model. A later session can update that flow from the steps just followed ([`flow-capture`](../skills/flow-capture/SKILL.md)) or from a prompt ([`flow-write`](../skills/flow-write/SKILL.md)).
 
 Examples: "process this morning's supplier invoices", "send the weekly status report", "reconcile the bank statement each month".
 
@@ -13,21 +13,14 @@ Examples: "process this morning's supplier invoices", "send the weekly status re
 Flows are operated through the `flow-*` meta-skills in [`.manifest/skills/`](../skills/):
 
 - **[`flow-run`](../skills/flow-run/SKILL.md)** — executes a flow with status checks, in-chat human confirmations, verification checks, live resumable run records, and optional carry-over state.
-- **`flow-capture`** — creates a flow from the steps the user and agent followed in the current session, or changes an existing flow by learning from that session (winning steps, parameterized inputs, helpers graduated from `scratch/`, system facts placed in `reference/`).
+- **[`flow-capture`](../skills/flow-capture/SKILL.md)** — creates a flow from the steps the user and agent followed in the current session, or changes an existing flow by learning from that session (winning steps, parameterized inputs, helpers graduated from `scratch/`, system facts placed in `reference/`).
 - **[`flow-write`](../skills/flow-write/SKILL.md)** — creates a flow from a verbal description, or changes an existing flow from a prompt.
 
 Flows are **not** linked into `.agents/skills/`. Running them through `flow-run` keeps the `/` skill menu focused on workbench tools and prevents a `draft` or `retired` flow from running by accident.
 
 ## Lifecycle
 
-Each flow has a single **`status`** that controls how safely it runs:
-
-- **`draft`** — authoring; `flow-run` warns the user, flags clear risks, and runs supervised if the user gives permission.
-- **`trial`** — supervised; all actions need human confirmation, and no irreversible real-world change is permitted.
-- **`production`** — trusted; runs supervised by default, and when the user explicitly permits autonomous mode at invocation it skips flow-level `gate` stops (stopping only for `authority.rule.md` limits or unexpected errors).
-- **`retired`** — archived; if the user confirms running it again, it falls back to supervised mode.
-
-Supervised vs. autonomous execution defaults from `status` and can be overridden explicitly by the user when invoking `flow-run`.
+Each flow has a single **`status`** (`draft` → `trial` → `production` → `retired`) that sets how safely [`flow-run`](../skills/flow-run/SKILL.md) executes it: `draft` while authoring (warns and asks permission first), `trial` while practising (confirms every outside or state-changing action, and requires an extra explicit confirmation after showing drafts or dry-run outputs before any irreversible real-world change), `production` once trusted (supervised by default, or autonomous when explicitly permitted), and `retired` when archived. Full status, confirmation, and mode-override rules live in [`flow-run`](../skills/flow-run/SKILL.md#2-check-status-authority-limits-and-execution-mode).
 
 Human confirmations happen in chat: quick confirmations use `AskQuestion`, while proposed actions that need time to review stop and report the proposed action so the user can continue, revise, or cancel in the next prompt.
 
@@ -41,7 +34,7 @@ Human confirmations happen in chat: quick confirmations use `AskQuestion`, while
 - **Checks** — verifiable checks confirming the run succeeded.
 - **Optional carry-over state** — only when a run spans multiple days, breaks large volume into chunks, or is paused by the user to continue later. Even when the state data live in an external system, the pointer to them sits in `runs/<flow>/` and is treated the same as internal state.
 
-The detailed design is tracked in [`flow.initial.md`](../plans/flow.initial.md).
+Design rationale and open questions are tracked in [`flow.initial.md`](../plans/flow.initial.md).
 
 ## Template
 
@@ -101,7 +94,7 @@ _Optional — include only when the flow carries state across runs, chunks large
 
 - **One file per flow by default:** `<flow>.flow.md`. Add a companion folder `<flow>/` next to it only when the flow genuinely needs helper scripts, templates, or extra files (just like skill helper files).
 - **Run flows through [`flow-run`](../skills/flow-run/SKILL.md).** Never link flows into `.agents/skills/` or run them raw without safety checks.
-- **Do not change a flow during a run.** Log deviations in the run record under [`runs/<flow>/`](../../runs/) and update the flow afterwards with `flow-capture`.
+- **Do not change a flow during a run.** Log deviations in the run record under [`runs/<flow>/`](../../runs/) and update the flow afterwards with [`flow-capture`](../skills/flow-capture/SKILL.md).
 - **Process `library/` files into `.manifest/` first.** Raw SOPs and reference files in [`library/`](../../library/) should be extracted and documented in [`.manifest/reference/`](../reference/) (or [`.manifest/decisions/`](../decisions/)) before a flow uses them. Flows should point to those processed manifest docs rather than reading raw `library/` files directly whenever possible.
 - **Keep task data and secrets out of flows.** Per-run files belong in [`inputs/`](../../inputs/) (or a subdirectory of `inputs/`) and are never copied into `.manifest/`. Never store secret values or live personal/financial data in a flow.
 - **Keep `decisions/` clean.** Put rules specific to one flow inside the flow itself; only add a decision record in [`.manifest/decisions/`](../decisions/) for durable, hard-to-reverse repo-level trade-offs.
@@ -114,6 +107,6 @@ _Optional — include only when the flow carries state across runs, chunks large
 - Raw lasting source documents and SOPs → [`library/`](../../library/) (extract into `reference/` first)
 - How a system, connector, or account works → [`reference/`](../reference/)
 - Repo-wide durable policies and trade-offs → [`decisions/`](../decisions/)
-- How the agent operates the workbench ([`flow-run`](../skills/flow-run/SKILL.md), `flow-capture`, [`flow-write`](../skills/flow-write/SKILL.md), etc.) → [`skills/`](../skills/)
+- How the agent operates the workbench ([`flow-run`](../skills/flow-run/SKILL.md), [`flow-capture`](../skills/flow-capture/SKILL.md), [`flow-write`](../skills/flow-write/SKILL.md), etc.) → [`skills/`](../skills/)
 - Disposable temporary work → `scratch/` (graduate reusable helpers into `.manifest/flows/<flow>/` when capturing a flow)
 - A one-time outcome → a mission in [`plans/`](../plans/)

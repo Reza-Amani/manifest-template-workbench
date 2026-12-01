@@ -37,7 +37,7 @@ agent output.
   any carry-over state for that flow.
 - **gate** — a named confirmation stop before an outside or irreversible action, answered in chat.
 - **trigger** — what starts a flow: a schedule, an event, or on demand.
-- **status** — how a flow is allowed to run: `draft` (authoring; warns and asks permission before running), `trial` (supervised; no irreversible real-world change), `production` (autonomous only when the user permits it at invocation), `retired` (archived; supervised if run again).
+- **status** — a flow's lifecycle stage (`draft`, `trial`, `production`, or `retired`), which sets how [`flow-run`](../skills/flow-run/SKILL.md#2-check-status-authority-limits-and-execution-mode) confirms actions and whether autonomous execution is allowed.
 
 ---
 
