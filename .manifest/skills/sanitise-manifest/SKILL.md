@@ -18,8 +18,9 @@ The manifest should end smaller and sharper than it started. Work autonomously: 
 - Audit the canonical files under `.manifest/`, plus root `AGENTS.md` and `README.md`. Do not edit `.agents/skills/`; it only holds links to `.manifest/skills/`.
 - Inspect existing changes and preserve unrelated work. Limit edits to manifest documents and affected links or routing entries.
 - Treat these as records, not manifest text. Do not edit them to make a document true:
-  - originals in `docs/`;
+  - originals in `library/`;
   - run records and carry-over state in `runs/`;
+  - task data in `inputs/`;
   - deliverables and review items in `outputs/`.
 - A flow is a procedure. You may fix its wording, links, and placement. A change to what it does (steps, inputs, gates, checks, trigger, status, or autonomy level) needs the user's agreement. Never edit a flow while a run of it is in progress.
 
@@ -31,9 +32,9 @@ List every document under `.manifest/`, including files absent from routing. Rev
 
 Look for repeated facts or procedures, incompatible instructions, stale paths, systems, or accounts, obsolete descriptions, misplaced sections, and unnecessary prose. Distinguish current guidance from examples, proposals, and dated history. Old age, an unlinked file, or different wording alone does not prove a defect.
 
-Also look for content that must not be in the manifest at all: secret values (record credentials by env-var name only) and personal or financial data copied from `runs/`, `outputs/`, or `docs/` (point to it instead, and follow the target's data-handling rule when present).
+Also look for content that must not be in the manifest at all: secret values (record credentials by env-var name only) and personal or financial data copied from `inputs/`, `runs/`, `outputs/`, or `library/` (point to it instead, and follow the target's data-handling rule when present).
 
-For each candidate repair, identify the source, evidence, intended canonical home, and any readers or links affected. Check evidence only as needed to verify a concrete claim: flows, recent run records, `docs/` originals, scripts, and read-only checks against a source when access exists. Never write to an outside system, send anything, or take an action the authority rule gates in order to verify a claim.
+For each candidate repair, identify the source, evidence, intended canonical home, and any readers or links affected. Check evidence only as needed to verify a concrete claim: flows, recent run records, `library/` originals, scripts, and read-only checks against a source when access exists. Never write to an outside system, send anything, or take an action the authority rule gates in order to verify a claim.
 
 ### 2. Resolve by Authority and Evidence
 
@@ -71,7 +72,7 @@ Remove filler, repeated introductions, redundant examples, and restatements of l
 
 Hold the line on volume. Do not add framing, transitional prose, migration notes, or fresh caveats to justify a repair, and do not let a move turn two lines of decision text into a page elsewhere.
 
-Preserve plan progress, checkboxes, and historical records. Do not rewrite archives as current guidance, archive active work, or delete files in `scratch/`. Report issues in protected records (`docs/`, `runs/`, `outputs/`, archived plans) rather than changing them.
+Preserve plan progress, checkboxes, and historical records. Do not rewrite archives as current guidance, archive active work, or delete files in `scratch/`. Report issues in protected records (`library/`, `runs/`, `outputs/`, archived plans) rather than changing them.
 
 Delete an editable duplicate file only after preserving its useful content and updating incoming links. Repair relative paths, section anchors, routing, and affected entry points in the same change. Search for both the old path and distinctive section names to catch non-link references. If a skill folder was added, renamed, or removed, rebuild the discovery shim with `.manifest/scripts/sync-skill-links.ps1` / `.sh`.
 

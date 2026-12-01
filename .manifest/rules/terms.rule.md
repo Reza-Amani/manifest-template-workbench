@@ -24,6 +24,8 @@ agent output.
   junction (on Windows; relative symlink on macOS/Linux) per discoverable skill
   so IDEs and agent tools can find them, built by
   `.manifest/scripts/sync-skill-links.ps1` / `.sh`.
+- **library** — the top-level `library/` folder: original files people bring in that carry lasting knowledge, not yet absorbed into the manifest. Use the word only for this folder.
+- **inputs** — the top-level `inputs/` folder: short-lived data to process for a current or upcoming task; its contents are gitignored and deleted when the task is done.
 
 ## Workbench work concepts
 

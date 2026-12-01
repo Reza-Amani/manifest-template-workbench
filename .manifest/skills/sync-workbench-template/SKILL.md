@@ -26,7 +26,7 @@ Do **not** use this on a repo that has no `.manifest/` yet — use [`apply-workb
 2. **Never undo user changes to the target manifest.** Preserve the target's purpose wording, domain rules (`authority.rule.md`, `data-handling.rule.md`), accepted decisions, references, flows, custom personas, custom skills, routing rows, and deliberate edits to shared files.
 3. **Ask with a recommendation on every logical conflict or ambiguity.** If a template advance clashes with a user edit, an accepted decision, a domain rule, or an existing flow convention — or if you are not sure whether a difference is an intentional user customization or just an older template version — **do not guess**. Explain the conflict, give your recommended resolution, and ask the user to choose.
 4. **Make the smallest surgical edit.** Adapt each incoming change to fit the target's existing wording, tone, and relative links instead of overwriting whole files (except uncustomized scripts like `sync-skill-links.*` or brand-new meta-skills).
-5. **Never touch protected records.** Do not edit `docs/` originals, `runs/` records or carry-over state, or `outputs/`.
+5. **Never touch protected records.** Do not edit `library/` originals, `inputs/` data, `runs/` records or carry-over state, or `outputs/`.
 6. **Respect flow safety.** Never change what a flow does (its steps, inputs, gates, checks, trigger, status, or autonomy level) without explicit user agreement, and never edit a flow while a run is in progress.
 7. **Never hand-edit `.agents/skills/`.** Rebuild the discovery shim only with the target's `.manifest/scripts/sync-skill-links.ps1` / `.sh`. Never link flows into `.agents/skills/`.
 8. **Never recreate coding-template folders left out of a workbench** (`.team_manifest/`, `.local_manifest/`, `.manifest/AGENTS.md`, `adr/`, `learning/`, `actions/`, `guides/`, top-level `flows/`, `inbox/`, `state/`, `.manifest/scratch/`).
@@ -72,9 +72,9 @@ If the target repo already has a change (or a more advanced local version), skip
 Inspect and compare these counterparts between source and target:
 
 - Root `AGENTS.md` — sync structural/rule updates while keeping the target's purpose sentence and any target-specific rules.
-- `.gitignore` — sync missing workbench ignore entries (`.agents/`, `scratch/`); preserve target choices (such as whether `runs/` is ignored).
+- `.gitignore` — sync missing workbench ignore entries (`.agents/`, `scratch/`, `inputs/*` with `!inputs/README.md`); preserve target choices (such as whether `runs/` is ignored).
 - `.vscode/extensions.json` — merge new recommended extensions without removing target ones.
-- Top-level area READMEs (`docs/README.md`, `outputs/README.md`, `runs/README.md`).
+- Top-level area READMEs (`library/README.md`, `inputs/README.md`, `outputs/README.md`, `runs/README.md`).
 - `.manifest/rules/manifest-structure.rule.md` — layout, naming suffixes, placement, and ignore conventions.
 - `.manifest/rules/routing.rule.md` — routing discipline and section headings only; keep every target routing row intact.
 - `.manifest/rules/terms.rule.md` — workbench work-concept and layout terms only; preserve all target domain terms.
@@ -94,7 +94,7 @@ Use this table to classify every difference you find:
 | New folder types, naming suffixes, placement rules, or lifecycle conventions | Template-side workspace tools (`apply-workbench-template`, `sync-workbench-template`, `create-github-repo`) | A template rule/convention conflicts with an accepted decision or target domain rule (`authority.rule.md`, `data-handling.rule.md`) |
 | New target-usable workbench meta-skills (e.g. `run-flow`, `capture-flow`, `trial-run`, `promote-flow`, `review-runs`, `sanitise-*`) | Template's own `README.md`, `plans/flow.initial.md`, `sibling-templates.code-workspace`, `LICENSE`, and `_(example)_` placeholders | A shared file (rule, persona, skill, README, or script) has **both** a new template advance **and** local user edits that touch overlapping logic |
 | Improvements to existing unmodified shared skills, personas, or folder READMEs | Template-authoring placeholders ("Target repos: replace this line...") | Unsure whether a target difference is an intentional customization or an outdated copy of the template |
-| `sync-skill-links.*` fixes and `.gitignore` workbench entries (`.agents/`, `scratch/`) | Target's real decisions, references, flows, missions, plans, findings, `docs/`, `outputs/`, `runs/` | Adopting a new convention would require renaming, moving, or changing existing target files or flows |
+| `sync-skill-links.*` fixes and `.gitignore` workbench entries (`.agents/`, `scratch/`, `inputs/*`) | Target's real decisions, references, flows, missions, plans, findings, `library/`, `inputs/`, `outputs/`, `runs/` | Adopting a new convention would require renaming, moving, or changing existing target files or flows |
 | Workbench concept terms in `terms.rule.md` and routing discipline wording | Changes the target already has or improved upon locally | A newly added template skill overlaps with a custom skill the target already has |
 
 ### 5. Resolve Logical Conflicts with the User
@@ -126,7 +126,7 @@ Use `AskQuestion` when available (with your recommended option first and marked 
 - **Verify the diff:**
   - Review `git -C <target> diff` to confirm no user edits, domain rules, decisions, or flows were accidentally undone.
   - Check all edited and added files for broken relative links, correct naming suffixes, valid skill frontmatter (`name` matching folder), and unwrapped Markdown prose.
-  - Confirm no protected records (`docs/`, `runs/`, `outputs/`) were modified, no flows were linked into `.agents/skills/`, and no template-only files or secrets were introduced.
+  - Confirm no protected records (`library/`, `runs/`, `outputs/`) were modified, no flows were linked into `.agents/skills/`, and no template-only files or secrets were introduced.
 - **Report a concise summary:**
   - Advances brought across (with file paths).
   - Conflicts discussed and how each was resolved.

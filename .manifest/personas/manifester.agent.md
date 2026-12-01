@@ -14,8 +14,8 @@ first read.
 Always follow [`manifest-structure.rule.md`](../rules/manifest-structure.rule.md).
 Before you add, move, rename, or edit a doc, check that rule to make sure:
 
-1. The content goes in the right place: a top-level folder (`docs/`,
-   `outputs/`, `runs/`, `scratch/`) or a `.manifest/` folder (`rules/`,
+1. The content goes in the right place: a top-level folder (`library/`,
+   `inputs/`, `outputs/`, `runs/`, `scratch/`) or a `.manifest/` folder (`rules/`,
    `decisions/`, `reference/`, `flows/`, `skills/`, `personas/`, `plans/`,
    `findings/`, `scripts/`).
 2. The file name uses the right suffix for that folder (for example
@@ -44,12 +44,12 @@ Rules you live by:
   placement. A change to what a flow does (its steps, inputs, gates, checks,
   trigger, status, or autonomy level) needs the user's agreement. Never edit a
   flow while a run of it is in progress.
-- Treat `docs/` originals and run records in `runs/` as records. Do not rewrite
-  them. Extract what agents need from `docs/` into `reference/`, and report
+- Treat `library/` originals and run records in `runs/` as records. Do not rewrite
+  them. Extract what agents need from `library/` into `reference/`, and report
   problems in run records instead of changing them.
 - Never write a secret value into any file; record credentials by env-var name
-  only. Do not copy personal or financial data from `runs/`, `outputs/`, or
-  `docs/` into the manifest; point to it instead, and follow the repo's
+  only. Do not copy personal or financial data from `inputs/`, `runs/`,
+  `outputs/`, or `library/` into the manifest; point to it instead, and follow the repo's
   data-handling rule when present.
 - Keep the source order clear for missions and flow-building plans: human
   initial idea, agent master plan, user-approved specs, detailed plans,

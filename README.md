@@ -1,6 +1,6 @@
 # manifest-template-workbench
 
-A reusable, tool-agnostic template that gives AI agents durable context and a methodical way of working in repositories that are **not** about code: operations, routine work, one-off projects, and repos that build up a library of procedures over time.
+A reusable, tool-agnostic template that gives AI agents durable context and a methodical way of working in repositories that are **not** about code: operations, routine work, one-off projects, and repos that build up a set of procedures over time.
 
 It is the counterpart of the sibling **coding template**, `manifest-template`, which does the same for code repositories with a spec-driven (SDD) way of working.
 
@@ -63,7 +63,7 @@ How the three kinds of work map onto these:
 | --- | --- |
 | Never-ending routine | One or more flows with a schedule trigger. Mostly runs. |
 | Learn, do once, finish | One mission whose product is outputs. It may leave no flow behind. |
-| Learn flow after flow | Missions whose product is flows. The library grows, and runs happen on demand. |
+| Learn flow after flow | Missions whose product is flows. Runs happen on demand. |
 
 One question at planning time chooses between the two: **"Will this happen again?"** If yes, the work produces a flow. If no, it produces outputs.
 
@@ -89,7 +89,7 @@ One question at planning time chooses between the two: **"Will this happen again
 
 Every agent starts at [`AGENTS.md`](AGENTS.md), reads [`routing.rule.md`](.manifest/rules/routing.rule.md), and opens only the file that matches its task.
 
-- **Top level** (`docs/`, `outputs/`, `runs/`, `scratch/`) holds what people bring in, take away, review, or inspect.
+- **Top level** (`library/`, `inputs/`, `outputs/`, `runs/`, `scratch/`) holds what people bring in, take away, review, or inspect.
 - **`.manifest/`** holds what agents read and write to do the work: rules, decisions, references, flows, skills, personas, plans, findings, and scripts.
 - **`.agents/skills/`** is a gitignored discovery shim of links to the skills. Flows are not linked there; they are run through the `run-flow` skill, so a draft flow is never picked up by accident.
 
@@ -128,7 +128,7 @@ The workbench learns from the coding template mostly once, at the start. Drift a
 
 Open this template repo and your target repo in the same workspace, then use:
 
-- [`apply-workbench-template`](.manifest/skills/apply-workbench-template/SKILL.md) — bootstrap a new, semi-empty, or existing repo into the workbench layout (moving approved existing files into `docs/` or `.manifest/`).
+- [`apply-workbench-template`](.manifest/skills/apply-workbench-template/SKILL.md) — bootstrap a new, semi-empty, or existing repo into the workbench layout (moving approved existing files into `library/` or `.manifest/`).
 - [`sync-workbench-template`](.manifest/skills/sync-workbench-template/SKILL.md) — pull recent workbench advances into a target repo that already has `.manifest/`, without undoing local changes.
 - [`create-github-repo`](.manifest/skills/create-github-repo/SKILL.md) — create a new private GitHub repo first and then apply this template to it.
 

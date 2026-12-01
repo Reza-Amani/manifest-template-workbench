@@ -36,7 +36,7 @@ Keep the context, the options you weighed, the limits, and the consequences. Lea
 | How the agent operates the workbench | [`skills/`](../skills/) |
 | The result of an investigation or a check | [`findings/`](../findings/) |
 | Future ideas and deferred work | [`plans/backlog.plan.md`](../plans/backlog.plan.md) |
-| Raw source material (contracts, exports, PDFs) | [`docs/`](../../docs/), linked from the decision if needed |
+| Raw source material (contracts, exports, PDFs) | [`library/`](../../library/), linked from the decision if needed |
 | Secret values, or personal or financial data | Nowhere in the manifest. Name credentials by env-var only, and point to data instead of copying it. |
 | Change history | Nowhere. Git keeps it. |
 

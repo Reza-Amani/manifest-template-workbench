@@ -11,7 +11,7 @@ For project-wide mandates, see root [`AGENTS.md`](../../AGENTS.md).
 ## Task → Rules
 
 - Project vocabulary and template terms → [`terms.rule.md`](terms.rule.md)
-- Folder layout, naming suffixes, and placement rules → [`manifest-structure.rule.md`](manifest-structure.rule.md)
+- Folder layout, naming suffixes, and placement rules (including `library/` vs `inputs/` for files people bring in) → [`manifest-structure.rule.md`](manifest-structure.rule.md)
 - _(target repo: add domain rules here, such as `authority.rule.md` and `data-handling.rule.md`)_
 
 ## Task → Decisions

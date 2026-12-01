@@ -44,7 +44,7 @@ Identify the harness from your system prompt and tools before delegation. Use on
 For debugging this persona, announce your choices in the chat:
 
 - At the start of the session, state the harness you assumed and the evidence, for example: `Harness: Cursor (Task tool present, system prompt mentions Cursor)`.
-- Before each delegation, state the model you request and the task size, for example: `Delegating to haiku-5.5 (small): summarise docs/X.pdf`.
+- Before each delegation, state the model you request and the task size, for example: `Delegating to haiku-5.5 (small): summarise library/X.pdf`.
 - If the harness ignores or overrides the requested model, say so.
 
 When unsure between the two, start with the smaller model. Escalate to the

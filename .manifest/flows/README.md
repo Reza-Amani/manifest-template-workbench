@@ -25,7 +25,7 @@ A flow moves up the autonomy ladder after a set number of clean runs, and drops 
 - **One file per flow:** `<flow>.flow.md`. Add a folder `<flow>/` next to it only when the flow needs extra files (templates, helper scripts, or separate checks).
 - **Run flows through the `run-flow` skill.** Flows are not skills and are not linked into `.agents/skills/`, so a draft flow is never picked up by accident.
 - **Do not change a flow during a run.** Log deviations in the run record and propose changes afterwards.
-- **Link to sources.** If a flow was written from a document in [`docs/`](../../docs/), link to that document.
+- **Link to sources.** If a flow was written from a document in [`library/`](../../library/), link to that document.
 - **List each flow** in [`routing.rule.md`](../rules/routing.rule.md).
 
 ## What does not belong here

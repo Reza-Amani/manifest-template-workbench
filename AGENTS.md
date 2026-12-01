@@ -6,7 +6,7 @@ Entry point for all AI agents and contributors working in this repository.
 
 The workspace has two areas:
 
-- **Top level** (`docs/`, `outputs/`, `runs/`, `scratch/`) — files people bring
+- **Top level** (`library/`, `inputs/`, `outputs/`, `runs/`, `scratch/`) — files people bring
   in, take away, review, or inspect, plus local temporary work.
 - **`.manifest/`** — tracked agent context: rules, decisions, references, flows,
   skills, personas, plans, findings, and manifest scripts.

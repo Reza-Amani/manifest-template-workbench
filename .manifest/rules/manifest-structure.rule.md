@@ -19,7 +19,8 @@ and no `.manifest/AGENTS.md`.
 <repo>/
 ├── AGENTS.md                 # only entry point
 ├── README.md                 # human overview and repo usage
-├── docs/                     # raw inputs people bring in
+├── library/                  # lasting raw knowledge people bring in
+├── inputs/                   # task data to process now or soon (contents gitignored)
 ├── outputs/                  # deliverables people take away
 │   └── review/               # approvals, drafts, and handoffs waiting for a person (on demand)
 ├── runs/                     # flow run records and per-flow carry-over state
@@ -38,16 +39,20 @@ and no `.manifest/AGENTS.md`.
     └── scripts/              # sync-skill-links.ps1 / .sh
 ```
 
-`docs/`, `outputs/`, `runs/`, `decisions/`, `reference/`, `flows/`, and `findings/` each have a short `README.md` that explains the folder to people. Create on-demand folders (`outputs/review/`, `.manifest/plans/archive/`) only when needed. Git does not track empty folders, so a folder appears once it holds a real file; do not add placeholder files.
+`library/`, `inputs/`, `outputs/`, `runs/`, `decisions/`, `reference/`, `flows/`, and `findings/` each have a short `README.md` that explains the folder to people. Create on-demand folders (`outputs/review/`, `.manifest/plans/archive/`) only when needed. Git does not track empty folders, so a folder appears once it holds a real file; do not add placeholder files.
 
 ## Top-Level Folders
 
-### `docs/`
-Original files brought in from outside the repo: PDFs, scans, images, diagrams,
-spreadsheets, and exports. Keep them untouched as source material; extract
-reusable agent-ready facts into `.manifest/reference/`. `reference/` is the working copy; `docs/` stays the original.
+### `library/`
+Original files brought in from outside the repo that carry lasting knowledge: manuals, contracts, policies, diagrams, scans, and reference spreadsheets. Keep them untouched as source material; extract
+reusable agent-ready facts into `.manifest/reference/`. `reference/` is the working copy; `library/` stays the original.
 
-A document that describes a process (a PDF or a diagram) also stays in `docs/`. The flow an agent writes from it goes in `.manifest/flows/` and links back to the source.
+A document that describes a process (a PDF or a diagram) also stays in `library/`. The flow an agent writes from it goes in `.manifest/flows/` and links back to the source.
+
+### `inputs/`
+Data handed over for a task that is running now or will start soon, such as a customer list to write to or a bank export to reconcile. It is processed, not learned from, and is deleted when the task or run is done. Only `inputs/README.md` is tracked; the rest is gitignored because task data is short-lived and often sensitive.
+
+The test between `library/` and `inputs/`: if the file still matters after the task ends, it belongs in `library/`.
 
 ### `outputs/`
 Deliverables produced by a mission or flow, or short pointers to where large or
@@ -138,7 +143,8 @@ Scripts that maintain the manifest itself, such as the discovery-shim builder
 
 ## Placement Rules
 
-1. Put raw external source files in `docs/`.
+1. Put raw external files that carry lasting knowledge in `library/`, and data to
+   process for a current or upcoming task in `inputs/`.
 2. Put finished deliverables in `outputs/`, and items waiting for human approval
    or handoff in `outputs/review/`.
 3. Put flow execution logs and per-flow carry-over state in `runs/<flow>/`.
@@ -178,12 +184,14 @@ These folders exist in the coding template or in early drafts but are left out o
 
 ## Ignore Rules
 
-Every workbench repo ignores the local discovery shim and temporary scratch
-folder in `.gitignore`:
+Every workbench repo ignores the local discovery shim, the temporary scratch
+folder, and task input data (except its README) in `.gitignore`:
 
 ```gitignore
 .agents/
 scratch/
+inputs/*
+!inputs/README.md
 ```
 
 Never ignore `.manifest/`.

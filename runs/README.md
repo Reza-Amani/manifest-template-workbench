@@ -17,7 +17,7 @@ runs/
 
 ## What a run record holds
 
-- the inputs used,
+- the inputs used, by name or source (not copied, since `inputs/` is cleared after the task),
 - the steps ticked off,
 - the check results,
 - any deviations from the flow,
@@ -37,6 +37,7 @@ Run records often touch personal or financial data. Follow the repo's data-handl
 
 ## What does not belong here
 
+- Data handed over for a task → [`inputs/`](../inputs/)
 - The flow itself → [`.manifest/flows/`](../.manifest/flows/)
 - Deliverables, and items waiting for approval → [`outputs/`](../outputs/)
 - An investigation into a failed run → [`.manifest/findings/`](../.manifest/findings/)

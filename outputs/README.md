@@ -22,6 +22,7 @@ Unattended runs (for example a scheduled run at 07:00) leave their gated actions
 
 ## What does not belong here
 
-- Raw inputs people bring in → [`docs/`](../docs/)
+- Data handed over for a task → [`inputs/`](../inputs/)
+- Lasting knowledge people bring in → [`library/`](../library/)
 - Run records and carry-over state → [`runs/`](../runs/)
 - Temporary working files → `scratch/` (gitignored)

@@ -80,7 +80,7 @@ proposed `capture-flow` skill follows five steps:
 
 1. **Distill the clean path (strip exploration noise):**
    - Review the session, commands run, tools/connectors touched, and files used
-     in `docs/`, `outputs/`, and `scratch/`.
+     in `library/`, `inputs/`, `outputs/`, and `scratch/`.
    - Extract the actual winning sequence and drop false starts, retries, and
      debugging detours.
    - Turn real pitfalls and edge cases discovered during exploration into short

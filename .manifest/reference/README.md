@@ -8,7 +8,7 @@
 - **Credentials** — the env-var name only, and how to get the credential. Never the secret value.
 - **Accounts and people** — which account is used for what, and who to contact.
 - **Lifecycle references** — how missions, flows, and runs move from one stage to the next.
-- **Facts taken from [`docs/`](../../docs/)** — the agent-ready working copy of facts from raw source files, with a link back to the original.
+- **Facts taken from [`library/`](../../library/)** — the agent-ready working copy of facts from raw source files, with a link back to the original.
 - **New-PC setup** — [`setup.ref.md`](setup.ref.md).
 
 Name files `<topic>.ref.md`, for example `mailbox.ref.md` or `accounting-system.ref.md`. Add a line for each one in [`routing.rule.md`](../rules/routing.rule.md).
@@ -20,7 +20,7 @@ Name files `<topic>.ref.md`, for example `mailbox.ref.md` or `accounting-system.
 | A choice and the reason for it | [`decisions/`](../decisions/) |
 | Steps of a repeatable procedure | [`flows/`](../flows/) |
 | The result of an investigation | [`findings/`](../findings/) |
-| Original source files | [`docs/`](../../docs/) |
+| Original source files | [`library/`](../../library/) |
 | Secret values, or personal or financial data | Nowhere in the manifest |
 
 ## Keep it true

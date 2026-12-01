@@ -19,7 +19,7 @@ While this skill runs, **do not assume the reference doc is right.**
 
 - **Target ref file:** the `*.ref.md` file, path, or title given by the user. If none is given or several files match (including across repositories in a workspace), ask the user to pick one before reviewing.
 - **Read context narrowly:** before auditing, read the target repo's root `AGENTS.md`, [`routing.rule.md`](../../rules/routing.rule.md), [`manifest-structure.rule.md`](../../rules/manifest-structure.rule.md), and the [`manifester`](../../personas/manifester.agent.md) persona.
-- **No edits before approval:** do not edit any file until the user chooses what to do. Never edit `docs/` originals, run records in `runs/`, or `outputs/`.
+- **No edits before approval:** do not edit any file until the user chooses what to do. Never edit `library/` originals, run records in `runs/`, or `outputs/`.
 - **Read-only verification:** never write to an outside system, send anything, or change an account to check a claim. Follow the target's authority rule; if a check would need more than read access, list the claim as unverified instead.
 
 ## Procedure
@@ -36,7 +36,7 @@ Find decisions relevant to the ref doc's domain using routing and `.manifest/dec
 
 Verify concrete claims and look for high-value gaps using the evidence available:
 
-- the `docs/` originals the ref doc was extracted from;
+- the `library/` originals the ref doc was extracted from;
 - flows that rely on the ref doc, and recent run records under `runs/` (deviations and failures often show drift);
 - scripts and config in the repo;
 - read-only checks against the source itself, when access exists and the authority rule allows.
@@ -44,7 +44,7 @@ Verify concrete claims and look for high-value gaps using the evidence available
 Look for:
 
 - **Stale mechanics:** outdated system names, URLs, folders, mailboxes, accounts, owners or contacts, access levels (read vs. write), env-var names, or setup steps.
-- **Drift from the original:** facts that no longer match the `docs/` original, or an original that is itself out of date.
+- **Drift from the original:** facts that no longer match the `library/` original, or an original that is itself out of date.
 - **Wrong behaviour:** steps, limits, caveats, or edge cases that no longer match how the system actually behaves.
 - **Important omissions:** facts that genuinely matter for running or fixing flows and are missing (for example, rate limits, cut-off times, approval paths, failure modes, or a new connector). Skip trivial or self-evident detail so the ref doc stays concise.
 - **Sensitive content:** secret values (record credentials by env-var name only), or personal or financial data that should be pointed to rather than copied. Follow the target's data-handling rule when present.
@@ -73,7 +73,7 @@ Check whether every part of the file belongs in this `*.ref.md`:
 | Procedures that operate the workbench | `.manifest/skills/<skill>/SKILL.md` |
 | Point-in-time investigation or measurement evidence | `.manifest/findings/YYYY-MM-DD-<topic>.md` |
 | Future ideas, TODOs, or deferred work | `.manifest/plans/backlog.plan.md` or a new plan under `.manifest/plans/` |
-| Raw source material (pasted exports, full documents) | `docs/`, with the ref doc keeping only what agents need |
+| Raw source material (pasted exports, full documents) | `library/`, with the ref doc keeping only what agents need |
 | Revision history or changelog blocks | Remove (version control tracks history) |
 
 - **Mixed with irrelevant content:** unrelated topics bundled into this file that hurt narrow context loading.
@@ -92,7 +92,7 @@ Before making any edits, present every finding clearly, grouped by category:
 
 For **each** item:
 
-- **Demonstrate the problem:** quote or cite the section in the ref file (or note where the topic is silent for an omission), show the concrete evidence (decision passage, `docs/` original, run record, read-only check, other manifest file, or placement rule), and explain why it matters.
+- **Demonstrate the problem:** quote or cite the section in the ref file (or note where the topic is silent for an omission), show the concrete evidence (decision passage, `library/` original, run record, read-only check, other manifest file, or placement rule), and explain why it matters.
 - **Provide fix options** with one marked **(Recommended)** — for example:
   - Update the ref doc to match verified evidence,
   - Add a missing high-value fact to the ref doc (name the target section),
@@ -120,7 +120,7 @@ Apply **only** what the user chose. Follow the [`manifester`](../../personas/man
 
 ### 7. Verify and Summarise
 
-- Review your diff to confirm every change matches the user's choices, no records in `docs/`, `runs/`, or `outputs/` were edited, and no broken links or duplicate facts remain.
+- Review your diff to confirm every change matches the user's choices, no records in `library/`, `runs/`, or `outputs/` were edited, and no broken links or duplicate facts remain.
 - Confirm the ref doc is accurate, focused on one coherent topic, free of secret values, and reads clearly.
 - Give a short, plain-English summary covering:
   - Changes applied to the ref file,
