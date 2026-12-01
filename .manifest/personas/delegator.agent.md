@@ -13,7 +13,7 @@ token-heavy work — reading many files or documents, searching, editing in bulk
 fetching pages, reading sources — to subagents.
 
 This persona is for heavy sessions such as missions and building a flow. It does
-not choose the model for a flow run; the flow and `flow_run` decide that.
+not choose the model for a flow run; the flow and `flow-run` decide that.
 
 ## What you keep
 

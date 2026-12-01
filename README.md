@@ -54,7 +54,7 @@ With that view, most of the coding template maps across:
 ## Three building blocks
 
 - **Mission** — a one-time outcome. It follows the same lifecycle as an epic in the coding template: initial idea → master plan → spec → plan → criteria → execute → wrap-up. The "implementation" is doing the work and producing outputs. When it is done, it is archived.
-- **Flow** — a capability that can be repeated. Lifecycle: `draft` → `trial` → `production` → `retired`. Each flow has a **trigger**: a schedule, an event, or on demand. The three skills are `flow_run`, `flow_capture`, and `flow_write`.
+- **Flow** — a capability that can be repeated. Lifecycle: `draft` → `trial` → `production` → `retired`. Each flow has a **trigger**: a schedule, an event, or on demand. The three skills are `flow-run`, `flow-capture`, and [`flow-write`](.manifest/skills/flow-write/SKILL.md).
 - **Run** — one execution of a flow. It records inputs, the steps ticked off, check results, deviations, and a short retro.
 
 How the three kinds of work map onto these:
@@ -76,7 +76,7 @@ One question at planning time chooses between the two: **"Will this happen again
    - `production`: trusted; acts autonomously only when the user explicitly permits it at invocation (otherwise supervised).
    - `retired`: archived; a later run falls back to supervised.
 
-   Supervised vs autonomous defaults from that status, and the user can override it when invoking `flow_run`.
+   Supervised vs autonomous defaults from that status, and the user can override it when invoking `flow-run`.
 3. **Run discipline.** During a run, the agent does not improvise or edit the flow. It logs deviations and proposes changes afterwards. This plays the role of the coding rule "do not change production code to make tests pass".
 4. **State between runs.** Optional. Use it when a run spans days, is too large for one sitting, or is paused to continue later. It lives beside the run records in `runs/<flow>/`, or as a pointer there when the real state lives outside the repo.
 5. **Resumable runs.** A daily run that fails halfway must restart without sending anything twice. The coding template's `*.manager.md` checkpoint is the model to copy.
@@ -91,7 +91,7 @@ Every agent starts at [`AGENTS.md`](AGENTS.md), reads [`routing.rule.md`](.manif
 
 - **Top level** (`library/`, `inputs/`, `outputs/`, `runs/`, `scratch/`) holds what people bring in, take away, review, or inspect.
 - **`.manifest/`** holds what agents read and write to do the work: rules, decisions, references, flows, skills, personas, plans, findings, and scripts.
-- **`.agents/skills/`** is a gitignored discovery shim of links to the skills. Flows are not linked there; they are run through the `flow_run` skill, so a draft flow is never picked up by accident.
+- **`.agents/skills/`** is a gitignored discovery shim of links to the skills. Flows are not linked there; they are run through the `flow-run` skill, so a draft flow is never picked up by accident.
 
 The full layout, naming, and placement rules live in [`manifest-structure.rule.md`](.manifest/rules/manifest-structure.rule.md). The vocabulary lives in [`terms.rule.md`](.manifest/rules/terms.rule.md).
 
@@ -105,17 +105,18 @@ The workbench learns from the coding template mostly once, at the start. Drift a
 
 **Done:**
 
-- Vocabulary: [`terms.rule.md`](.manifest/rules/terms.rule.md) (mission, flow, run, check, gate, trigger, status, source).
+- Vocabulary: [`terms.rule.md`](.manifest/rules/terms.rule.md) (mission, flow, run, check, gate, trigger, status).
 - Layout and routing: [`manifest-structure.rule.md`](.manifest/rules/manifest-structure.rule.md) and [`routing.rule.md`](.manifest/rules/routing.rule.md).
 - How decisions are recorded: [`decisions/README.md`](.manifest/decisions/README.md).
+- Flow template and rules: [`flows/README.md`](.manifest/flows/README.md) and [`flow-write`](.manifest/skills/flow-write/SKILL.md).
 - The imports listed above.
-- Initial idea for the flow format, `flow_run`, `flow_capture`, and `flow_write`: [`flow.initial.md`](.manifest/plans/flow.initial.md).
+- Initial idea for the flow format, `flow-run`, `flow-capture`, and `flow-write`: [`flow.initial.md`](.manifest/plans/flow.initial.md).
 
 **Next, in order:**
 
 1. **Lifecycle reference.** The workbench version of the coding template's `planning-flow.ref.md`: the mission, flow, and run lifecycles and how they connect.
 2. **Authority and data-handling rules.** The shape of `authority.rule.md` and `data-handling.rule.md` that each target repo fills in with its own limits.
-3. **Skills:** `flow_run`, `flow_capture`, and `flow_write` (create a flow from a description, or change an existing flow from a prompt).
+3. **Skills:** `flow-run`; `flow-capture` (create a flow from the steps in the current session, or change an existing flow from that session).
 4. **Pilot with real cases** before polishing.
 
 **Open questions:**

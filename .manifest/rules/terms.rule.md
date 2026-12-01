@@ -32,15 +32,13 @@ agent output.
 - **mission** — a one-time outcome that follows the planning lifecycle and is
   archived when complete.
 - **flow** — a repeatable step-by-step procedure stored at
-  `.manifest/flows/<flow>.flow.md` that an agent executes through `flow_run`.
+  `.manifest/flows/<flow>.flow.md` that an agent executes through `flow-run`.
 - **run** — one execution of a flow, recorded under `runs/<flow>/` along with
   any carry-over state for that flow.
 - **check** — a verification step used to judge whether a run succeeded.
 - **gate** — a named confirmation stop before an outside or irreversible action, answered in chat.
 - **trigger** — what starts a flow: a schedule, an event, or on demand.
 - **status** — how a flow is allowed to run: `draft` (testing only), `trial` (supervised; no irreversible real-world change), `production` (autonomous only when the user permits it at invocation), `retired` (archived; supervised if run again).
-- **source** — an external system, mailbox, drive, or data store that a target
-  repo reads from or writes to.
 
 ---
 

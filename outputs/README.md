@@ -12,7 +12,7 @@ Examples: a report, a filled-in form, a reconciled spreadsheet, a summary of the
 
 ## `review/` — a file a person asked to keep
 
-`outputs/review/` is optional. Use it when a person wants a draft or handoff kept as a file. Flow confirmations happen in the chat, through `flow_run`: a quick check is a short question, and a proposal that needs time to review waits for the next prompt. The folder is created only when the first file arrives.
+`outputs/review/` is optional. Use it when a person wants a draft or handoff kept as a file. Flow confirmations happen in the chat, through `flow-run`: a quick check is a short question, and a proposal that needs time to review waits for the next prompt. The folder is created only when the first file arrives.
 
 ## What does not belong here
 
