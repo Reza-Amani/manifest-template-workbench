@@ -4,9 +4,9 @@
 
 ## Core idea and scope
 
-In a target repo built from `workbench-template`, **flows are the repeatable procedures** that do the real domain work. Meta-skills under `.manifest/skills/` operate the workbench itself using the `flow-*` prefix so they group cleanly in autocomplete. The set is `flow-run`, `flow-capture`, and [`flow-write`](../skills/flow-write/SKILL.md).
+In a target repo built from `workbench-template`, **flows are the repeatable procedures** that do the real domain work. Meta-skills under `.manifest/skills/` operate the workbench itself using the `flow-*` prefix so they group cleanly in autocomplete. The set is [`flow-run`](../skills/flow-run/SKILL.md), `flow-capture`, and [`flow-write`](../skills/flow-write/SKILL.md).
 
-- `flow-run` — execute a flow with consistent safety, confirmations, checks, and run records.
+- [`flow-run`](../skills/flow-run/SKILL.md) — execute a flow with consistent safety, confirmations, checks, and live resumable run records.
 - `flow-capture` — create a flow from the steps the user and agent followed in the current session, or change an existing flow by learning from that session.
 - [`flow-write`](../skills/flow-write/SKILL.md) — create a flow from a verbal description, or change an existing flow from a prompt.
 
@@ -28,10 +28,10 @@ In a target repo built from `workbench-template`, **flows are the repeatable pro
 
 Keep lifecycle simple with **one** `status` **field** instead of a separate `0–3` autonomy ladder:
 
-- `draft` — not operational; authoring and testing only.
+- `draft` — authoring; `flow-run` warns the user, flags clear risks, and asks permission before running (runs supervised if permitted).
 - `trial` — supervised; all actions need human confirmation, and no irreversible real-world change is permitted.
-- `production` — trusted; can act autonomously if the user explicitly permits it at the time of invocation (otherwise runs supervised).
-- `retired` — archived; if the user explicitly wants to run it again, it falls back to supervised mode.
+- `production` — trusted; runs supervised by default, and when the user explicitly permits autonomous mode at invocation it skips flow-level `gate` stops (stopping only for `authority.rule.md` limits or unexpected errors).
+- `retired` — archived; if the user confirms running it again, it falls back to supervised mode.
 
 ### Supervised vs. autonomous execution and human confirmation
 
@@ -43,7 +43,7 @@ Keep lifecycle simple with **one** `status` **field** instead of a separate `0�
 ### Trigger, run records, and optional carry-over state
 
 - **Trigger:** `on-demand`, `schedule`, or `event`.
-- **Run records:** Each execution writes a dated record under `runs/<flow>/`.
+- **Run records:** Each execution creates `runs/<flow>/YYYY-MM-DD-HHmm.run.md` at start (`status: in-progress`) and ticks steps off live so one file serves as both the resume checkpoint and the final run record.
 - **Carry-over state is optional (stateless by default):** Only maintain carry-over state under `runs/<flow>/` when needed — specifically for multi-day sessions, operations whose volume is large enough to require chunking/breakdown, or when the user chooses to stop mid-run and continue later.
 
 ## Flow anatomy and detail level
@@ -64,13 +64,13 @@ Keep a lean required core so simple single-session flows stay short, plus option
 
 ## Execution through `flow-run`
 
-Flows are executed through the `flow-run` skill rather than run raw. `flow-run` acts as the common runtime wrapper so every flow gets consistent safety and discipline without duplicating boilerplate:
+Flows are executed through [`flow-run`](../skills/flow-run/SKILL.md) rather than run raw. `flow-run` acts as the common runtime wrapper so every flow gets consistent safety and discipline without duplicating boilerplate:
 
 1. Read the flow's metadata (`status`, `trigger`, optional `state`) and the target repo's authority rules (when present). Determine supervised vs. autonomous mode from `status` plus any explicit override in the user's invocation.
-2. Resolve per-run inputs (parameters, files in `inputs/` or a subdirectory of `inputs/`, external sources). Load carry-over state or resume a paused checkpoint from `runs/<flow>/` only if the flow uses carry-over state or is resuming a prior partial run.
-3. Enforce status rules (`draft` testing only; `trial` supervised with no irreversible real-world changes; `production` autonomous only when explicitly permitted at invocation; `retired` back to supervised) and handle confirmations in chat (`AskQuestion` for quick confirms; stop and report the proposed action for anything needing review time).
-4. Enforce **run discipline**: follow the flow as written without silently editing it mid-run; log deviations and propose flow improvements afterwards.
-5. Run checks (if defined), update carry-over state (if used), and write the run record in `runs/<flow>/`.
+2. Resolve per-run inputs (parameters, files in `inputs/` or a subdirectory of `inputs/`, external sources). Check `runs/<flow>/` for any unfinished (`in-progress` or `paused`) `*.run.md` to resume, and load carry-over state if the flow uses it.
+3. Enforce status rules (`draft` warns, flags risks, and confirms before running supervised; `trial` supervised with no irreversible real-world changes; `production` autonomous only when explicitly permitted at invocation, skipping flow-level gates while keeping `authority.rule.md` limits; `retired` confirms and falls back to supervised) and handle confirmations in chat (`AskQuestion` for quick confirms; stop and report the proposed action for anything needing review time).
+4. Start (or resume) `runs/<flow>/YYYY-MM-DD-HHmm.run.md` and tick steps live — immediately after any outside action — while enforcing **run discipline**: follow the flow as written without silently editing it mid-run; log deviations and propose flow improvements afterwards.
+5. Run checks, update carry-over state (if used), finalise the run record (`status`, `finished`, retro), clean `scratch/`, and offer plausible post-run options for `inputs/` files (leave untouched, delete, archive, etc.).
 
 ### Flow selection mechanisms
 
@@ -136,8 +136,6 @@ In a target repo, a user often explores how to perform a task interactively with
 
 ## Open questions for grilling/spec
 
-- Exact YAML frontmatter fields for `*.flow.md`.
-- Exact file naming and structure for run records and optional carry-over state under `runs/<flow>/`.
+- Exact YAML frontmatter fields for `*.flow.md` (if any additions beyond `name`, `description`, `status`, `trigger`, and optional `state` are needed).
 - Exact rules for promoting a flow (`draft` → `trial` → `production`) and demoting after an incident. Folding a session's lessons back into an existing flow is `flow-capture`'s change mode.
-- Whether `draft` flows can be selected in `/flow-run` with an explicit testing override or must move to `trial` first.
 - If unattended scheduled runs are added later, how confirmations should be handled when no user is present in chat.

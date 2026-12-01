@@ -19,13 +19,13 @@ agent output.
 
 ## Manifest layout
 
-- **manifest** — the tracked files under `.manifest/`.
+- **manifest** — the tracked files under `.manifest/`. Their goals is to give the agents a common understanding of the project and the context in which they operate.
 - **discovery shim** — the gitignored `.agents/skills/` directory holding one
   junction (on Windows; relative symlink on macOS/Linux) per discoverable skill
   so IDEs and agent tools can find them, built by
   `.manifest/scripts/sync-skill-links.ps1` / `.sh`.
 - **library** — the top-level `library/` folder: original files people bring in that carry lasting knowledge, not yet absorbed into the manifest. Use the word only for this folder.
-- **inputs** — the top-level `inputs/` folder: short-lived data to process for a current or upcoming task; its contents are gitignored and deleted when the task is done.
+- **raw inputs** or **inputs folder** — the top-level `inputs/` folder: short-lived data to process for a current or upcoming task; its contents are gitignored and deleted when the task is done.
 
 ## Workbench work concepts
 
@@ -35,10 +35,9 @@ agent output.
   `.manifest/flows/<flow>.flow.md` that an agent executes through `flow-run`.
 - **run** — one execution of a flow, recorded under `runs/<flow>/` along with
   any carry-over state for that flow.
-- **check** — a verification step used to judge whether a run succeeded.
 - **gate** — a named confirmation stop before an outside or irreversible action, answered in chat.
 - **trigger** — what starts a flow: a schedule, an event, or on demand.
-- **status** — how a flow is allowed to run: `draft` (testing only), `trial` (supervised; no irreversible real-world change), `production` (autonomous only when the user permits it at invocation), `retired` (archived; supervised if run again).
+- **status** — how a flow is allowed to run: `draft` (authoring; warns and asks permission before running), `trial` (supervised; no irreversible real-world change), `production` (autonomous only when the user permits it at invocation), `retired` (archived; supervised if run again).
 
 ---
 

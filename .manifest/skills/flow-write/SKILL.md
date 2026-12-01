@@ -34,12 +34,10 @@ Choose the mode from the user's prompt and `.manifest/flows/*.flow.md`:
 - **Create mode:** The user describes a repeatable procedure that has no flow yet. If an existing flow already overlaps, point it out plainly and ask (via `AskQuestion`) whether to change that flow or create a separate one.
 - **Change mode:** The user names, `@`-mentions, or asks to modify an existing `<flow>.flow.md`. Read the target flow, its linked `reference/` and `decisions/` docs, and any companion files in `.manifest/flows/<flow>/`. If several flows match or the target is unclear, ask the user to pick one via `AskQuestion`.
 
-**Active-run guard (Change mode):** Check `runs/<flow>/` when present. Never edit a flow while a `run` of it is in progress. If a run looks active or paused mid-way, stop and check with the user before editing.
-
 ### 2. Check Decisions, References, and `library/`
 
-- **Respect decisions and authority limits:** Check relevant `.manifest/decisions/*.decision.md` and `authority.rule.md`. If the requested flow or change conflicts with an accepted decision, flag the mismatch plainly before writing ("decisions win").
-- **Process `library/` files into `.manifest/` first:** If the procedure relies on a raw SOP, manual, diagram, or spreadsheet in `library/` whose reusable facts are not yet in `.manifest/reference/*.ref.md`, extract those agent-ready facts into an existing or new `*.ref.md` (with a link back to `library/`). Flows should point to processed `.manifest/` docs rather than raw `library/` files whenever possible. Never edit `library/` originals.
+- **Respect decisions and authority limits:** Check relevant `.manifest/decisions/*.decision.md` and `authority.rule.md`. If the requested flow or change conflicts with an accepted decision, flag the mismatch plainly before writing, and consult the user.
+-  ****`.manifest/` **files are prefered to be used over** `library/` **files:** If the procedure relies on a raw SOP, manual, diagram, or spreadsheet in `library/` whose reusable facts are not yet in `.manifest/reference/*.ref.md`, ask the user if they want to take time to extract raw facts into an existing or new `*.ref.md` as agent-ready info.  When agent-ready info in manifest is available, flows should point to processed `.manifest/` docs rather than raw `library/` . Never edit `library/` originals.
 - **Reuse existing references:** Link to system mechanics, accounts, connectors, and credential env-var names in `.manifest/reference/*.ref.md` instead of copying setup instructions into the flow.
 
 ### 3. Fill Gaps Briefly Before Writing
@@ -56,18 +54,18 @@ State what you understood first so the user confirms rather than repeats themsel
 **In Change mode, keep questions surgical:**
 
 - If the prompt leaves any ambiguity about steps, inputs, `gate` stops, failure handling, or `checks`, ask only about that gap. Remember that changing what a flow does needs the user's agreement; if the user's prompt already specifies the exact change unambiguously, apply it directly without extra back-and-forth.
-- **Preserve `status` and `trigger`:** Keep the flow's existing `status` and `trigger` unchanged unless the user asks to change them.
+- **Preserve** `status` **and** `trigger`**:** Keep the flow's existing `status` and `trigger` unchanged unless the user asks to change them.
 
 ### 4. Write or Update the Flow
 
 Follow the canonical markdown template and rules in [`flows/README.md`](../../flows/README.md):
 
 - **YAML frontmatter:**
-  - `name`: `<flow>` (lowercase letters, numbers, and hyphens, matching `<flow>.flow.md`).
+  - `name`: `<flow>` (lowercase letters, numbers, and hyphens, matching `<flow>.flow.md`). 
   - `description`: one-line plain-English summary for discovery and the `flow-run` picker.
-  - `status`: `draft` | `trial` | `production` | `retired`.
-  - `trigger`: `on-demand` | `schedule` | `event`.
-  - `state`: optional (defaults to `none`; include only when the flow carries state across runs). Do not distinguish internal vs external state — even when state data live in an outside system, `runs/<flow>/` holds the pointer to them and is treated as internal state.
+  - `status`: `draft` | `trial` | `production` | `retired`. Start with draft, unless the user states otherwise.
+  - `trigger`: `on-demand` | `schedule` | `event`. By default, it is on-demand, unless the briefing from user implies otherwise; in that case, confirm with the user.
+  - `state`: optional. Defaults to `none`; include only when the flow carries state across runs. Do not distinguish internal vs external state — even when state data live in an outside system, `runs/<flow>/` holds the pointer to them and is treated as internal state.
 - **Required sections:**
   1. `## Purpose & Manifest Sources` — short outcome summary and links to `.manifest/reference/*.ref.md`, `.manifest/decisions/*.decision.md`, rules, and any helper files in `.manifest/flows/<flow>/`.
   2. `## Inputs & Preconditions` — per-run parameters, `inputs/` paths, outside systems read, pre-flight checks, and a **Trigger detail** bullet when `trigger` is `schedule` or `event`.
@@ -84,7 +82,7 @@ Follow the canonical markdown template and rules in [`flows/README.md`](../../fl
 - Never write secret values (record env-var names only) or copy personal/financial data into `.manifest/`.
 - Keep rules specific to one procedure inside the flow; only propose `.manifest/decisions/NNNN-*.decision.md` (with user approval) when all three criteria in [`decisions/README.md`](../../decisions/README.md) hold.
 - Do not hard-wrap Markdown prose, and do not add changelog or revision-history blocks inside manifest files.
-- **Never link flows into `.agents/skills/`.** Flows run through `flow-run`, not the skill discovery shim.
+- **Never link flows into** `.agents/skills/`**.** Flows run through `flow-run`, not the skill discovery shim.
 
 **Apply by mode:**
 

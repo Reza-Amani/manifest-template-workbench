@@ -118,7 +118,7 @@ Repeatable domain procedures named `.manifest/flows/<flow>.flow.md`.
 
 ### `skills/`
 Meta-skills that operate the workbench (`<skill-name>/SKILL.md`), such as
-`flow-run`, `flow-capture`, [`flow-write`](../skills/flow-write/SKILL.md), or keeping the manifest clean.
+[`flow-run`](../skills/flow-run/SKILL.md), `flow-capture`, [`flow-write`](../skills/flow-write/SKILL.md), or keeping the manifest clean.
 
 ### `personas/`
 Role-specific agent focus and constraints (`<role>.agent.md`), with `name` and

@@ -11,13 +11,15 @@ One folder per flow, named after the flow file in [`.manifest/flows/`](../.manif
 ```text
 runs/
 └── <flow>/
-    ├── <run records>      # one per run
-    └── <state>            # carry-over state, or a pointer to it
+    ├── YYYY-MM-DD-HHmm.run.md   # one per run (created at start; doubles as live checkpoint)
+    └── <state>                  # carry-over state, or a pointer to it
 ```
 
 ## What a run record holds
 
-- the inputs used, by name or source (not copied, since `inputs/` is cleared after the task),
+`flow-run` creates `YYYY-MM-DD-HHmm.run.md` when a run starts (`status: in-progress`) and ticks steps off live so a paused or interrupted run can resume without repeating outside actions. It records:
+
+- the inputs used, by name or source (not copied, since `inputs/` is short-lived task data),
 - the steps ticked off,
 - the check results,
 - any deviations from the flow,
