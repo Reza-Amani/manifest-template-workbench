@@ -1,14 +1,14 @@
 # Flow System: Initial Idea
 
-> **Status:** initial idea (updated 2026-12-01). Input for future grilling and planning of the flow format and `flow_`* skills.
+> **Status:** initial idea (updated 2026-12-02). Input for future grilling and planning of the flow format and the `flow_*` skills.
 
 ## Core idea and scope
 
-In a target repo built from `workbench-template`, **flows are the repeatable procedures** that do the real domain work. Meta-skills under `.manifest/skills/` operate the workbench itself using the `flow_`* prefix so they group cleanly in autocomplete:
+In a target repo built from `workbench-template`, **flows are the repeatable procedures** that do the real domain work. Meta-skills under `.manifest/skills/` operate the workbench itself using the `flow_*` prefix so they group cleanly in autocomplete. The set is `flow_run`, `flow_capture`, and `flow_write`.
 
 - `flow_run` — execute a flow with consistent safety, confirmations, checks, and run records.
 - `flow_capture` — turn a successful exploratory session into a clean, reusable flow.
-- `flow_write` (and `flow_modify`, or combined into one skill — see open questions) — create a flow from a verbal description, or modify an existing flow from a prompt.
+- `flow_write` — create a flow from a verbal description, or change an existing flow from a prompt.
 
 **Current focus:** Tasks that complete in one session (with optional carry-over state when broken up across sessions) and learning flows from exploratory sessions, rather than large multi-week epic migrations.
 
@@ -119,16 +119,15 @@ In a target repo, a user often explores how to perform a new task interactively 
    - Present a concise summary of inputs, steps, confirmation gates, checks, helpers graduated from `scratch/`, and open assumptions.
    - Recommend running the captured flow once via `/flow_run` in `trial` mode inside a **brand-new chat** (with no memory of the exploratory session) to expose missing inputs or implicit assumptions before moving it to `production`.
 
-## Authoring and modifying flows from prompts (`flow_write` / `flow_modify` initial idea)
+## Authoring and changing flows from a prompt (`flow_write`)
 
-Not every flow comes from an exploratory session. Users also need to:
+Not every flow comes from an exploratory session. `flow_write` is one skill with two modes. It checks existing flows and references via `routing.rule.md` before it writes anything.
 
-- **Create a flow from a verbal description (**`flow_write`**):** Check existing flows and references via `routing.rule.md`, ensure any referenced `library/` SOP is processed into `.manifest/` first, run a brief gap-filling interview for inputs (`inputs/` or parameters), gates, outputs, and checks, write `<flow>.flow.md` (starting as `draft` or `trial`), and register it in `routing.rule.md`.
-- **Modify an existing flow from a prompt (**`flow_modify` **or edit mode of** `flow_write`**):** Read the target `<flow>.flow.md` and its linked references, apply the requested change surgically without breaking unrelated steps, update `reference/` or helper files in `.manifest/flows/<flow>/` if affected, and summarize the changes for confirmation.
+- **Create:** The user describes the procedure. Ensure any referenced `library/` SOP is processed into `.manifest/` first, run a brief gap-filling interview for inputs (`inputs/` or parameters), gates, outputs, and checks, write `<flow>.flow.md` (starting as `draft` or `trial`), and register it in `routing.rule.md`.
+- **Change:** The user names an existing flow and the change they want. Read the target `<flow>.flow.md` and its linked references, apply the change surgically without breaking unrelated steps, update `reference/` or helper files in `.manifest/flows/<flow>/` if affected, and summarize the changes for confirmation.
 
 ## Open questions for grilling/spec
 
-- Should `flow_write` (create from verbal description) and `flow_modify` (update an existing flow from a prompt) be combined into a single skill (`flow_write`) or kept as two separate skills?
 - Exact YAML frontmatter fields for `*.flow.md`.
 - Exact file naming and structure for run records and optional carry-over state under `runs/<flow>/`.
 - Exact rules for promoting a flow (`draft` → `trial` → `production`), demoting after an incident, and folding run retro lessons back into the flow.

@@ -58,8 +58,7 @@ The test between `library/` and `inputs/`: if the file still matters after the t
 Deliverables produced by a mission or flow, or short pointers to where large or
 sensitive files live outside git.
 
-- **`outputs/review/`** — drafts, approval items, and handoffs waiting for a
-  person (including gated actions left by unattended runs).
+- **`outputs/review/`** — optional drafts and handoffs a person asked to keep as files. Flow confirmations happen in chat, through `flow_run`.
 
 ### `runs/`
 Operational records of flow executions under `runs/<flow>/`, plus any carry-over
@@ -80,7 +79,7 @@ Gitignored discovery shim holding one junction (on Windows, requiring no admin
 elevation or Developer Mode; relative symlink on macOS/Linux) per discoverable
 skill so IDEs and agent tools find them as `.agents/skills/<name>/SKILL.md`.
 Canonical files stay in `.manifest/skills/`. Flows are **not** linked here; they
-are executed via `run-flow`. Rebuild it with
+are executed via `flow_run`. Rebuild it with
 `.manifest/scripts/sync-skill-links.ps1` / `.sh` after a skill folder is added,
 renamed, or removed.
 
@@ -115,12 +114,11 @@ Repeatable domain procedures named `.manifest/flows/<flow>.flow.md`.
   files (templates, helper scripts, or separate checks).
 - Flows stay separate from `skills/` and are **not** linked into
   `.agents/skills/`. A **flow** is the domain work the repo performs (executed
-  through `run-flow`); a **skill** is how the agent operates the workbench.
+  through `flow_run`); a **skill** is how the agent operates the workbench.
 
 ### `skills/`
 Meta-skills that operate the workbench (`<skill-name>/SKILL.md`), such as
-grilling, planning, capturing a flow, running a flow, trial runs, promoting a
-flow, reviewing runs, investigating a failed run, or keeping the manifest clean.
+`flow_run`, `flow_capture`, `flow_write`, or keeping the manifest clean.
 
 ### `personas/`
 Role-specific agent focus and constraints (`<role>.agent.md`), with `name` and
@@ -145,8 +143,8 @@ Scripts that maintain the manifest itself, such as the discovery-shim builder
 
 1. Put raw external files that carry lasting knowledge in `library/`, and data to
    process for a current or upcoming task in `inputs/`.
-2. Put finished deliverables in `outputs/`, and items waiting for human approval
-   or handoff in `outputs/review/`.
+2. Put finished deliverables in `outputs/`. Put a draft or handoff in
+   `outputs/review/` only when a person asked to keep it as a file.
 3. Put flow execution logs and per-flow carry-over state in `runs/<flow>/`.
 4. Put disposable temporary files in top-level `scratch/`.
 5. Put project-wide mandates, vocabulary, placement rules, and routing in

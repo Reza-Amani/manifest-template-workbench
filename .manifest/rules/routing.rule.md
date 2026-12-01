@@ -53,7 +53,7 @@ For project-wide mandates, see root [`AGENTS.md`](../../AGENTS.md).
 
 ## Task → Plans
 
-- Flow format, `run-flow` selection, and `capture-flow` initial idea → [`plans/flow.initial.md`](../plans/flow.initial.md)
+- Flow format and the `flow_run`, `flow_capture`, and `flow_write` initial idea → [`plans/flow.initial.md`](../plans/flow.initial.md)
 - Backlog: immediate work, flows to build, and deferred ideas → [`plans/backlog.plan.md`](../plans/backlog.plan.md)
 - _(add active missions and flow-building plans here)_
 

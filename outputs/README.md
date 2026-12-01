@@ -10,15 +10,9 @@ Examples: a report, a filled-in form, a reconciled spreadsheet, a summary of the
 - **Name files so a person can find them.** Include the date or period when it helps, for example `2026-11-invoice-summary.md`.
 - **Follow the data-handling rule**, if the repo has one, before committing personal or financial data.
 
-## `review/` — waiting for a person
+## `review/` — a file a person asked to keep
 
-`outputs/review/` holds items that need a person before they go further:
-
-- drafts to check,
-- outside actions waiting for approval (for example an email to send or a payment to make),
-- handoffs that a person must finish.
-
-Unattended runs (for example a scheduled run at 07:00) leave their gated actions here, because nobody is there to approve them. Clear the folder by approving, changing, or rejecting each item. The folder is created only when the first item arrives.
+`outputs/review/` is optional. Use it when a person wants a draft or handoff kept as a file. Flow confirmations happen in the chat, through `flow_run`: a quick check is a short question, and a proposal that needs time to review waits for the next prompt. The folder is created only when the first file arrives.
 
 ## What does not belong here
 

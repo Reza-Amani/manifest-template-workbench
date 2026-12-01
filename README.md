@@ -12,7 +12,7 @@ Once applied to a non-coding repo, this template gives agents:
 
 - **durable context** about the work, the systems it touches, and the decisions behind it;
 - **a methodical way to plan work**, in the spirit of SDD in the coding template;
-- **a way to learn procedures** from a person, practise them safely, and then run them reliably, with autonomy that grows as trust is earned;
+- **a way to learn procedures** from a person, practise them safely, and then run them under a status that stays supervised until the user permits an autonomous run;
 - **a structured place for the documents people use**, kept where agents can use them too;
 - **clear limits** on actions that cannot be undone or that reach the outside world.
 
@@ -43,18 +43,18 @@ With that view, most of the coding template maps across:
 | --- | --- |
 | Source code | **Flows**: procedures the agent can run |
 | Running the program | A **run** of a flow |
-| Tests | **Checks**, plus **trial runs** where every outside action becomes a draft |
+| Tests | **Checks**, plus **trial runs** where every outside action needs confirmation in chat |
 | CI logs and git history | **Run records** |
 | ADR | **Decision record**: a policy, a vendor choice, a threshold, and why |
 | `reference/` (how the code is wired) | `reference/` (how systems, data sources, accounts, and people are set up) |
 | PR review, merge gate | **Approval gates** on outside actions |
 | `debug-agent` | Investigate a failed run or an exception |
-| `wrap-up-plan` → reference doc | Promote a flow (draft → trusted); lessons from runs go back into the flow |
+| `wrap-up-plan` → reference doc | Move a flow from `draft` to `trial` to `production`; lessons from runs go back into the flow |
 
 ## Three building blocks
 
 - **Mission** — a one-time outcome. It follows the same lifecycle as an epic in the coding template: initial idea → master plan → spec → plan → criteria → execute → wrap-up. The "implementation" is doing the work and producing outputs. When it is done, it is archived.
-- **Flow** — a capability that can be repeated. Lifecycle: draft → trial → trusted → retired. Each flow has a **trigger**: a schedule, an event, or on demand.
+- **Flow** — a capability that can be repeated. Lifecycle: `draft` → `trial` → `production` → `retired`. Each flow has a **trigger**: a schedule, an event, or on demand. The three skills are `flow_run`, `flow_capture`, and `flow_write`.
 - **Run** — one execution of a flow. It records inputs, the steps ticked off, check results, deviations, and a short retro.
 
 How the three kinds of work map onto these:
@@ -70,20 +70,20 @@ One question at planning time chooses between the two: **"Will this happen again
 ## What is new compared with coding
 
 1. **Authority and reversibility.** This matters most. Git makes coding mistakes reversible. Workbench actions send emails, pay invoices, and post to channels, and those cannot be undone. Each workbench needs an authority rule: what the agent may do without asking, what needs approval, and what it must never do. It is set per flow, and per step where needed.
-2. **An autonomy ladder.** This makes "learns" concrete. Each flow carries a level:
-   - `0` shadow: the person does the work and the agent drafts the flow.
-   - `1` assisted: every outside action needs approval.
-   - `2` gated: only the named gates need approval.
-   - `3` autonomous: the agent runs and reports exceptions.
+2. **Flow status.** This makes "learns" concrete. Each flow has one status:
+   - `draft`: not operational; authoring and testing only.
+   - `trial`: supervised; every action needs confirmation in chat, and no irreversible real-world change is permitted.
+   - `production`: trusted; acts autonomously only when the user explicitly permits it at invocation (otherwise supervised).
+   - `retired`: archived; a later run falls back to supervised.
 
-   A flow moves up after a set number of clean runs and drops back after an incident.
+   Supervised vs autonomous defaults from that status, and the user can override it when invoking `flow_run`.
 3. **Run discipline.** During a run, the agent does not improvise or edit the flow. It logs deviations and proposes changes afterwards. This plays the role of the coding rule "do not change production code to make tests pass".
-4. **State between runs.** The last item processed, or items carried over from yesterday. It lives beside the run records in `runs/<flow>/`, or as a pointer there when the real state lives outside the repo.
+4. **State between runs.** Optional. Use it when a run spans days, is too large for one sitting, or is paused to continue later. It lives beside the run records in `runs/<flow>/`, or as a pointer there when the real state lives outside the repo.
 5. **Resumable runs.** A daily run that fails halfway must restart without sending anything twice. The coding template's `*.manager.md` checkpoint is the model to copy.
 6. **Data sources.** Coding inputs live in the repo. Workbench inputs live in mailboxes, drives, SaaS tools, and connectors. Each workbench keeps an inventory: which system, how it is accessed, and whether access is read or write. Credentials are recorded by env-var name only.
 7. **Sensitive data.** Run records touch personal or financial data. Each workbench needs a rule on what may be committed and what must be redacted or only pointed to. The same goes for binary outputs, since git handles spreadsheets badly.
-8. **Unattended runs.** If a scheduled agent runs a flow at 07:00, nobody is there to approve anything. Unattended runs leave approvals and drafts in `outputs/review/` for a person to clear later.
-9. **Cost.** Building a flow needs a strong model. Running a trusted flow can use a cheap one. The [`delegator`](.manifest/personas/delegator.agent.md) persona covers this.
+8. **Confirmations in chat.** A person approves outside or irreversible actions in the chat. A quick check uses a short question. A proposal that needs time to review stops and waits for the next prompt.
+9. **Cost.** Building a flow needs a strong model. Running a `production` flow can use a cheap one. The [`delegator`](.manifest/personas/delegator.agent.md) persona covers this.
 
 ## How it is laid out
 
@@ -91,7 +91,7 @@ Every agent starts at [`AGENTS.md`](AGENTS.md), reads [`routing.rule.md`](.manif
 
 - **Top level** (`library/`, `inputs/`, `outputs/`, `runs/`, `scratch/`) holds what people bring in, take away, review, or inspect.
 - **`.manifest/`** holds what agents read and write to do the work: rules, decisions, references, flows, skills, personas, plans, findings, and scripts.
-- **`.agents/skills/`** is a gitignored discovery shim of links to the skills. Flows are not linked there; they are run through the `run-flow` skill, so a draft flow is never picked up by accident.
+- **`.agents/skills/`** is a gitignored discovery shim of links to the skills. Flows are not linked there; they are run through the `flow_run` skill, so a draft flow is never picked up by accident.
 
 The full layout, naming, and placement rules live in [`manifest-structure.rule.md`](.manifest/rules/manifest-structure.rule.md). The vocabulary lives in [`terms.rule.md`](.manifest/rules/terms.rule.md).
 
@@ -105,23 +105,23 @@ The workbench learns from the coding template mostly once, at the start. Drift a
 
 **Done:**
 
-- Vocabulary: [`terms.rule.md`](.manifest/rules/terms.rule.md) (mission, flow, run, check, gate, trigger, autonomy level, source).
+- Vocabulary: [`terms.rule.md`](.manifest/rules/terms.rule.md) (mission, flow, run, check, gate, trigger, status, source).
 - Layout and routing: [`manifest-structure.rule.md`](.manifest/rules/manifest-structure.rule.md) and [`routing.rule.md`](.manifest/rules/routing.rule.md).
 - How decisions are recorded: [`decisions/README.md`](.manifest/decisions/README.md).
 - The imports listed above.
-- Initial idea for the flow format, `run-flow`, and `capture-flow`: [`flow.initial.md`](.manifest/plans/flow.initial.md).
+- Initial idea for the flow format, `flow_run`, `flow_capture`, and `flow_write`: [`flow.initial.md`](.manifest/plans/flow.initial.md).
 
 **Next, in order:**
 
 1. **Lifecycle reference.** The workbench version of the coding template's `planning-flow.ref.md`: the mission, flow, and run lifecycles and how they connect.
 2. **Authority and data-handling rules.** The shape of `authority.rule.md` and `data-handling.rule.md` that each target repo fills in with its own limits.
-3. **Skills:** `flow-run` (load state → steps with checkpoints → checks → run record → retro); `flow-capture`; `trial-run`; `promote-flow`; `review-runs` (fold lessons from runs back into flows).
+3. **Skills:** `flow_run`, `flow_capture`, and `flow_write` (create a flow from a description, or change an existing flow from a prompt).
 4. **Pilot with real cases** before polishing.
 
 **Open questions:**
 
 1. **Pilot cases.** Which two or three real cases, ideally one of each kind of work, should the design be tested against?
-2. **Who triggers runs?** A person in an IDE session ("do today's run"), or unattended scheduled agents. Unattended runs make gates and `outputs/review/` essential.
+2. **Who triggers runs?** A person in an IDE session ("do today's run"). Unattended scheduled runs are not part of the current design; confirmations happen in chat.
 3. **Flow details.** Frontmatter fields, run-record format, promotion and demotion rules: see the open questions in [`flow.initial.md`](.manifest/plans/flow.initial.md).
 
 ## Getting started

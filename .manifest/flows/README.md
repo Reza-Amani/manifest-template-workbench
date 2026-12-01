@@ -14,7 +14,7 @@ Flows are operated through the `flow_*` meta-skills in [`.manifest/skills/`](../
 
 - **`flow_run`** — executes a flow with status checks, in-chat human confirmations, verification checks, run records, and optional carry-over state.
 - **`flow_capture`** — learns a flow from a successful exploratory session by distilling the winning steps, parameterizing inputs, graduating reusable scripts or templates from `scratch/`, and placing system facts in `reference/`.
-- **`flow_write`** (and modifying flows from a prompt) — creates a flow from a verbal description or updates an existing flow from a prompt.
+- **`flow_write`** — creates a flow from a verbal description, or changes an existing flow from a prompt.
 
 Flows are **not** linked into `.agents/skills/`. Running them through `flow_run` keeps the `/` skill menu focused on workbench tools and prevents a `draft` or `retired` flow from running by accident.
 

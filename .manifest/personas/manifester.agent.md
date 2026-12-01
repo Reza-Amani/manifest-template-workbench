@@ -42,7 +42,7 @@ Rules you live by:
   workbench in `skills/`; plans in `plans/`; investigations in `findings/`.
 - A flow is a procedure, not a doc. You may fix its wording, links, and
   placement. A change to what a flow does (its steps, inputs, gates, checks,
-  trigger, status, or autonomy level) needs the user's agreement. Never edit a
+  trigger, or status) needs the user's agreement. Never edit a
   flow while a run of it is in progress.
 - Treat `library/` originals and run records in `runs/` as records. Do not rewrite
   them. Extract what agents need from `library/` into `reference/`, and report
