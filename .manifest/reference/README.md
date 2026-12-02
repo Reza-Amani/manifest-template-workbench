@@ -18,7 +18,7 @@ Name files `<topic>.ref.md`, for example `mailbox.ref.md` or `accounting-system.
 | Content | Put it in |
 | --- | --- |
 | A choice and the reason for it | [`decisions/`](../decisions/) |
-| Steps of a repeatable procedure | [`flows/`](../flows/) |
+| Steps of a repeatable procedure | [`flows/`](../flows/) (unless the user explicitly keeps a non-automated or reference-only routine here) |
 | The result of an investigation | [`findings/`](../findings/) |
 | Original source files | [`library/`](../../library/) |
 | Secret values, or personal or financial data | Nowhere in the manifest |

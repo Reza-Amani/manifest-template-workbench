@@ -35,6 +35,7 @@ For project-wide mandates, see root [`AGENTS.md`](../../AGENTS.md).
 - Run, resume, or test a flow with status checks, gates, and a run record → [`skills/flow-run`](../skills/flow-run/SKILL.md)
 - Create a flow from the steps in the current session, or update a flow from a session or run record → [`skills/flow-capture`](../skills/flow-capture/SKILL.md)
 - Create a flow from a verbal description, or change an existing flow from a prompt → [`skills/flow-write`](../skills/flow-write/SKILL.md)
+- Capture new manifest docs or update existing ones (`reference/`, `rules/`, `decisions/`, `findings/`) from `library/`, a prompt, or a session → [`skills/manifest-capture`](../skills/manifest-capture/SKILL.md)
 - Re-pitch an unclear reply with brief context, plain language, and file links → [`skills/re-pitch`](../skills/re-pitch/SKILL.md)
 - Clean up, deduplicate, or de-bloat the whole manifest → [`skills/sanitise-manifest`](../skills/sanitise-manifest/SKILL.md)
 - Review and clean up one decision → [`skills/sanitise-decision`](../skills/sanitise-decision/SKILL.md)

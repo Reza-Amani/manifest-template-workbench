@@ -103,6 +103,7 @@ The workbench learns from the coding template mostly once, at the start. Drift a
 - Layout and routing: [`manifest-structure.rule.md`](.manifest/rules/manifest-structure.rule.md) and [`routing.rule.md`](.manifest/rules/routing.rule.md).
 - How decisions are recorded: [`decisions/README.md`](.manifest/decisions/README.md).
 - Flow template, rules, and skills: [`flows/README.md`](.manifest/flows/README.md), [`flow-run`](.manifest/skills/flow-run/SKILL.md), [`flow-capture`](.manifest/skills/flow-capture/SKILL.md), and [`flow-write`](.manifest/skills/flow-write/SKILL.md).
+- Manifest capture skill: [`manifest-capture`](.manifest/skills/manifest-capture/SKILL.md).
 - The imports listed above.
 - Design rationale and open questions for flows: [`flow.initial.md`](.manifest/plans/flow.initial.md).
 

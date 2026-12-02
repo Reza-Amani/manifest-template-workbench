@@ -76,7 +76,7 @@ Links to related rules, references, findings, or docs.
 ## How decisions work over time
 
 - **Decisions win.** When a reference doc or a flow disagrees with an accepted decision, the decision wins and the other file must be fixed. Changing a flow still needs the user's agreement.
-- **Accepted means fixed.** Do not change what an accepted decision requires. To change it, write a new decision and set the old one's status to `Superseded by NNNN`.
+- **Archiving.** Do not change an accepted decision silently. Prompt the user and ask for permission to change it. It may be by editting the decision, or by writing a new decision and setting the old one's status to `Superseded by NNNN`.
 - **Small fixes are fine.** Fixing wording or links, or moving out content that does not belong here, is not a change to the decision.
 - **Facts stay open to checking.** If evidence shows a decision is wrong, propose a new decision that supersedes it. Do not ignore it or edit it quietly.
 

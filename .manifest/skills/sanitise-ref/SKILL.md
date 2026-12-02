@@ -69,7 +69,7 @@ Check whether every part of the file belongs in this `*.ref.md`:
 | --- | --- |
 | Durable policies, vendor or tool choices, thresholds | `.manifest/decisions/*.decision.md` (only with explicit user approval) |
 | Workbench-wide laws (such as authority limits or data handling) or canonical terms | `.manifest/rules/<category>.rule.md` |
-| Steps of a repeatable domain procedure | `.manifest/flows/<flow>.flow.md` (with the user's agreement) |
+| Steps of a repeatable domain procedure (unless explicitly marked as a non-automated or reference routine kept by user choice) | `.manifest/flows/<flow>.flow.md` (with the user's agreement) |
 | Procedures that operate the workbench | `.manifest/skills/<skill>/SKILL.md` |
 | Point-in-time investigation or measurement evidence | `.manifest/findings/YYYY-MM-DD-<topic>.md` |
 | Future ideas, TODOs, or deferred work | `.manifest/plans/backlog.plan.md` or a new plan under `.manifest/plans/` |
