@@ -1,5 +1,6 @@
 # Discovery shim and temporary working files are local to each machine
 .agents/
+.claude/skills
 scratch/
 # Task input data is short-lived and often sensitive; only its README is tracked
 inputs/*

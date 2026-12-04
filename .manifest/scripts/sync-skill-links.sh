@@ -54,4 +54,14 @@ if [ "${#names[@]}" -gt 0 ]; then
   done
 fi
 
+# Claude Code discovers project skills in .claude/skills: point it at the shim.
+mkdir -p "$root/.claude"
+claude_skills="$root/.claude/skills"
+if [ ! -e "$claude_skills" ] && [ ! -L "$claude_skills" ]; then
+  ln -s "../.agents/skills" "$claude_skills"
+  echo "linked .claude/skills -> .agents/skills"
+elif [ ! -L "$claude_skills" ]; then
+  echo "warning: skipping .claude/skills: it already exists and is not a link" >&2
+fi
+
 echo "Done: ${#names[@]} skill(s) found."

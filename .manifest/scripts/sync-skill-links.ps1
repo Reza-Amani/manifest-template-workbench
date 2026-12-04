@@ -57,4 +57,15 @@ foreach ($skill in $skills) {
   Write-Host "linked $($skill.Name) -> $($skill.Path)"
 }
 
+# Claude Code discovers project skills in .claude/skills: point it at the shim.
+$claudeSkills = Join-Path $root '.claude\skills'
+New-Item -ItemType Directory -Force -Path (Join-Path $root '.claude') | Out-Null
+$existing = Get-Item -LiteralPath $claudeSkills -Force -ErrorAction SilentlyContinue
+if (-not $existing) {
+  New-Item -ItemType Junction -Path $claudeSkills -Target $shim | Out-Null
+  Write-Host "linked .claude\skills -> $shim"
+} elseif (-not (Test-IsLink $existing)) {
+  Write-Warning "Skipping .claude\skills: it already exists and is not a link"
+}
+
 Write-Host "Done: $($skills.Count) skill(s) found."
